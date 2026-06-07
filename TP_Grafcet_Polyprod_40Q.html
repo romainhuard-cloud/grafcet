@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP Grafcet – Polyprod ERMAFLEX | Lycée Vaucanson</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#1a3a6b;--accent-clair:#f5ebe0;--accent-mid:#2e6fbc;--accent-dark:#4a3020;
+  --bleu:#1a3a6b;--bleu-clair:#e8f0fb;--bleu-mid:#2e6fbc;
+  --vert:#27ae60;--vert-clair:#d4edda;--vert-fonce:#1a6b3c;
+  --rouge:#e74c3c;--rouge-clair:#fde8e8;
+  --orange:#e67e22;--jaune:#f1c40f;
+  --gris:#8a9bac;--gris-clair:#e8ecf0;--gris-tres-clair:#f4f6f8;
+  --texte:#2c3e50;--radius:10px;--shadow:0 4px 16px rgba(44,62,80,.10);
+  --mono:'Source Code Pro',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:var(--gris-tres-clair);color:var(--texte);}
+
+header{background:linear-gradient(135deg,rgba(26,58,107,0.92) 0%,rgba(26,58,107,0.88) 100%),url("https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1400&q=80") center/cover;color:#fff;padding:16px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 4px 22px rgba(0,0,0,.3);position:sticky;top:0;z-index:1000;}
+header img.logo{height:62px;border-radius:8px;background:#fff;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.3);}
+.header-text h1{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;line-height:1.2;}
+.header-text p{font-size:.8rem;opacity:.85;margin-top:2px;}
+.header-machine{flex:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:1.85rem;font-weight:800;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.4);}
+.header-right{margin-left:auto;display:flex;gap:10px;}
+.hbox{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 14px;text-align:center;}
+.hbox-label{font-size:.66rem;opacity:.8;text-transform:uppercase;letter-spacing:1px;}
+#timer{font-family:'Barlow Condensed',monospace;font-size:1.7rem;font-weight:700;letter-spacing:2px;}
+#timer.urgent{color:#ffcc00;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.progress-section{background:#fff;padding:12px 28px;border-bottom:2px solid var(--gris-clair);box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:96px;z-index:999;}
+.progress-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.78rem;color:var(--gris);font-weight:600;}
+.progress-bar-track{background:var(--gris-clair);border-radius:20px;height:12px;overflow:hidden;}
+.progress-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--bleu));transition:width .5s ease;width:0%;}
+.progress-milestones{display:flex;justify-content:space-between;margin-top:6px;}
+.milestone{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.67rem;color:var(--gris);font-weight:600;transition:color .3s;}
+.milestone-dot{width:11px;height:11px;border-radius:50%;background:var(--gris-clair);border:2px solid var(--gris);transition:all .3s;}
+.milestone.done .milestone-dot{background:var(--accent);border-color:var(--accent);}
+.milestone.done{color:var(--accent);}
+
+.container{max-width:1000px;margin:0 auto;padding:28px 18px 60px;}
+
+/* VIDEO */
+.video-wrapper{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px;border:2px solid var(--accent);}
+.video-header{background:linear-gradient(135deg,var(--accent-dark),var(--bleu));padding:14px 22px;display:flex;align-items:center;gap:12px;}
+.video-header h2{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;text-transform:uppercase;}
+.video-header p{font-size:.78rem;color:rgba(255,255,255,.85);margin-top:2px;}
+.video-badge{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 12px;font-size:.72rem;color:#fff;font-weight:700;text-transform:uppercase;}
+.video-body{padding:16px 22px;}
+.video-notice{background:var(--accent-clair);border:2px solid var(--accent-mid);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.85rem;line-height:1.6;color:var(--accent-dark);}
+.video-responsive{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;}
+.video-responsive iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.video-checklist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.vci{background:var(--gris-tres-clair);border:1px solid var(--gris-clair);border-radius:8px;padding:7px 12px;font-size:.8rem;display:flex;align-items:center;gap:7px;cursor:pointer;transition:all .2s;user-select:none;}
+.vci input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.vci:has(input:checked){background:var(--vert-clair);border-color:var(--vert);color:var(--vert-fonce);}
+.video-start-btn{width:100%;margin-top:12px;padding:12px;background:linear-gradient(135deg,var(--accent),var(--bleu));color:#fff;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.video-start-btn:disabled{background:var(--gris);cursor:not-allowed;}
+
+/* ELEVE */
+.eleve-box{background:#fff;border-radius:var(--radius);padding:16px 22px;margin-bottom:20px;box-shadow:var(--shadow);border-left:5px solid var(--accent);display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;}
+.fg{flex:1;min-width:170px;}
+.fg label{display:block;font-size:.74rem;font-weight:700;color:var(--gris);margin-bottom:4px;text-transform:uppercase;}
+.fg input,.fg select{width:100%;padding:9px 13px;border:2px solid var(--gris-clair);border-radius:8px;font-size:.93rem;font-family:'Barlow',sans-serif;}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--accent);}
+.req{color:#e74c3c;}
+.rh{display:none;color:#e74c3c;font-size:.7rem;font-weight:700;margin-top:3px;}
+.rh.show{display:block;}
+.fe{border-color:#e74c3c!important;background:#fff5f5!important;}
+
+/* SECTIONS */
+.section-block{background:#fff;border-radius:var(--radius);margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden;}
+.sh{color:#fff;padding:13px 22px;display:flex;align-items:center;gap:12px;}
+.sh.sh1{background:linear-gradient(135deg,#1a3a6b,#2e6fbc);}
+.sh.sh2{background:linear-gradient(135deg,#0f4525,#27ae60);}
+.sh.sh3{background:linear-gradient(135deg,#1a3a6b,#2e6fbc);}
+.sh.sh4{background:linear-gradient(135deg,#5b2c6f,#8e44ad);}
+.sh.sh5{background:linear-gradient(135deg,#2c3e50,#34495e);}
+.snum{background:rgba(255,255,255,.25);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;}
+.stb h2{font-family:'Barlow Condensed',sans-serif;font-size:1.06rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.stb p{font-size:.74rem;opacity:.85;margin-top:2px;}
+.section-body{padding:20px 22px;}
+
+/* QUESTIONS */
+.qblock{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--gris-clair);}
+.qblock:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qlabel{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:4px;}
+.ctag{display:inline-block;background:var(--accent-clair);color:var(--accent-dark);font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:12px;margin-left:6px;text-transform:uppercase;}
+.qtext{font-size:.95rem;line-height:1.6;color:var(--texte);margin-bottom:10px;font-weight:500;}
+
+/* GRAFCETS SVG */
+.graf-wrap{background:#fff;border:2px solid var(--accent);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto;text-align:center;}
+.graf-wrap svg{max-width:100%;height:auto;font-family:var(--mono);}
+.graf-caption{font-size:.74rem;color:var(--gris);margin-top:6px;font-style:italic;}
+
+/* Légende grafcet */
+.graf-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.gl{padding:4px 10px;border-radius:6px;font-size:.74rem;font-weight:700;}
+.gl.etape{background:#dbeafe;color:#1e3a8a;border:1px solid #2563eb;}
+.gl.etape-init{background:#dbeafe;color:#1e3a8a;border:2px solid #2563eb;}
+.gl.action{background:#d1fae5;color:#064e3b;border:1px solid #10b981;}
+.gl.transit{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;}
+.gl.recept{background:#fce7f3;color:#831843;border:1px solid #ec4899;}
+.gl.synchro{background:#ede9fe;color:#4c1d95;border:1px solid #7c3aed;}
+
+/* Infos & contexte */
+.info-box{background:var(--bleu-clair);border:2px solid var(--bleu-mid);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.84rem;line-height:1.6;}
+.ctx-box{background:var(--gris-tres-clair);border:1px solid var(--gris-clair);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.84rem;line-height:1.5;color:#555;}
+.warn-box{background:#fff8e1;border:2px solid var(--orange);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.84rem;line-height:1.6;color:#7d3c00;}
+.mono-block{background:#1e1e2e;border-radius:8px;padding:13px 16px;margin:10px 0;font-family:var(--mono);font-size:.82rem;line-height:1.8;color:#cdd6f4;overflow-x:auto;white-space:pre;}
+.mono-block .kw{color:#cba6f7;}
+.mono-block .act{color:#a6e3a1;}
+.mono-block .cond{color:#fab387;}
+.mono-block .cmt{color:#585b70;font-style:italic;}
+
+/* OPTIONS */
+.options-list{display:flex;flex-direction:column;gap:7px;}
+.oi{display:flex;align-items:center;gap:11px;padding:9px 13px;border:2px solid var(--gris-clair);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.89rem;}
+.oi:hover{border-color:var(--accent);background:var(--accent-clair);}
+.oi input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;}
+.oi.correct{border-color:var(--vert);background:var(--vert-clair);}
+.oi.incorrect{border-color:var(--rouge);background:var(--rouge-clair);}
+
+/* TABLEAUX */
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0;}
+.tbl th{background:var(--accent);color:#fff;padding:8px 10px;text-align:left;font-weight:700;font-size:.8rem;}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--gris-clair);vertical-align:middle;}
+.tbl tr:nth-child(even) td{background:var(--gris-tres-clair);}
+.tbl select,.tbl input[type=text]{width:100%;padding:5px 9px;border:1.5px solid var(--gris-clair);border-radius:6px;font-size:.85rem;font-family:'Barlow',sans-serif;}
+.tbl select.ok,.tbl input.ok{border-color:var(--vert);background:var(--vert-clair);}
+.tbl select.nok,.tbl input.nok{border-color:var(--rouge);background:var(--rouge-clair);}
+
+/* INPUTS */
+.ti{width:100%;padding:9px 13px;border:2px solid var(--gris-clair);border-radius:8px;font-size:.92rem;font-family:'Barlow',sans-serif;transition:border-color .2s;resize:vertical;}
+.ti:focus{outline:none;border-color:var(--accent);}
+.ti.ok{border-color:var(--vert);background:var(--vert-clair);}
+.ni{width:100px;padding:9px 12px;border:2px solid var(--gris-clair);border-radius:8px;font-size:.95rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-align:center;}
+.ni:focus{outline:none;border-color:var(--accent);}
+.ni.ok{border-color:var(--vert);background:var(--vert-clair);}
+.ni.nok{border-color:var(--rouge);background:var(--rouge-clair);}
+
+/* BOUTONS */
+.vbtn{margin-top:10px;padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.vbtn:hover{background:var(--accent-mid);transform:translateY(-1px);}
+.vbtn:disabled{background:var(--gris);cursor:not-allowed;transform:none;}
+
+/* FEEDBACK */
+.fb{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85rem;font-weight:500;align-items:flex-start;gap:7px;}
+.fb.show{display:flex;animation:fba .2s ease;}
+@keyframes fba{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.fb-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.fb.ok{background:var(--vert-clair);color:var(--vert-fonce);border:1px solid var(--vert);}
+.fb.nok{background:var(--rouge-clair);color:var(--rouge);border:1px solid var(--rouge);}
+
+/* FINAL */
+.final-section{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);text-align:center;border:3px solid var(--accent);margin-top:24px;}
+.final-section h2{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;color:var(--accent);}
+.sbtn{margin:8px;padding:13px 28px;background:linear-gradient(135deg,var(--accent),var(--bleu));color:#fff;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 16px rgba(111,78,55,.3);}
+.sbtn:hover{transform:translateY(-2px);}
+.sbtn.pdf{background:linear-gradient(135deg,#1a6b3c,#27ae60);}
+#ss{margin-top:10px;font-size:.87rem;color:var(--gris);font-style:italic;}
+#ss.ok{color:var(--vert-fonce);font-style:normal;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="https://services.ard.fr/fileadmin/users/grenoble-vaucanson/logo.jpg" alt="Vaucanson" onerror="this.style.display='none'">
+  <div class="header-text">
+    <h1>TP – Grafcet | Polyprod ERMAFLEX</h1>
+    <p>BAC PRO PLP &nbsp;·&nbsp; CAP CIP &nbsp;·&nbsp; Lycée Polyvalent Vaucanson – Grenoble</p>
+  </div>
+  <div class="header-machine">🏭 Grafcet<br><span style="font-size:1rem;font-weight:600;letter-spacing:1px;">Polyprod</span></div>
+  <div class="header-right">
+    <div class="hbox">
+      <div class="hbox-label">⏱ Temps restant</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div id="timer">2:00:00</div>
+        <button onclick="togglePause()" id="pbtn" style="background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);border-radius:6px;color:#fff;font-size:1rem;width:32px;height:32px;cursor:pointer;">⏸</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="progress-section">
+  <div class="progress-header"><span>Avancement</span><span id="ptxt">0 / 40 questions validées</span></div>
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="pfill"></div></div>
+  <div class="progress-milestones">
+    <div class="milestone" id="m1"><div class="milestone-dot"></div>Bases Grafcet</div>
+    <div class="milestone" id="m2"><div class="milestone-dot"></div>Graphe principal</div>
+    <div class="milestone" id="m3"><div class="milestone-dot"></div>Postes détaillés</div>
+    <div class="milestone" id="m4"><div class="milestone-dot"></div>Synchronisation</div>
+    <div class="milestone" id="m5"><div class="milestone-dot"></div>Terminé ✓</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- IDENTITÉ -->
+<div class="eleve-box">
+  <div class="fg"><label>Nom <span class="req">*</span></label><input type="text" id="nom" placeholder="Votre nom..."><div class="rh" id="hn">⚠ Obligatoire</div></div>
+  <div class="fg"><label>Prénom <span class="req">*</span></label><input type="text" id="prn" placeholder="Votre prénom..."><div class="rh" id="hp">⚠ Obligatoire</div></div>
+  <div class="fg">
+    <label>Classe <span class="req">*</span></label>
+    <select id="cls">
+      <option value="">-- Sélectionnez --</option>
+      <option>2PMIA1</option><option>2PMIA2</option><option>2PMIA3</option><option>2PMIA4</option><option>2PMIA5</option>
+      <option>1PLP</option><option>TPLP</option><option>1CIP G1</option><option>1CIP G2</option><option>2CIP G1</option><option>2CIP G2</option>
+    </select>
+    <div class="rh" id="hc">⚠ Obligatoire</div>
+  </div>
+</div>
+
+<!-- VIDÉO -->
+<div class="video-wrapper">
+  <div class="video-header">
+    <div><h2>🎬 Étape 1 — Visionner la vidéo Grafcet</h2><p>Comprendre la méthode Grafcet appliquée à l'Ecolcafé · ~10 min</p></div>
+    <div class="video-badge">📌 Obligatoire</div>
+  </div>
+  <div class="video-body">
+    <div class="video-notice"><strong>📋 Consigne :</strong> Regardez la vidéo sur le Grafcet. Notez les symboles (étape, transition, réceptivité, action). Le TP porte sur l'Ecolcafé Easycup : machine ERMAFLEX de conditionnement cosmétiques (remplissage et bouchage de pots/flacons, Grafcet de coordination multi-tâches).</div>
+    <div class="video-responsive">
+      <iframe title="Grafcet" src="https://tube-enseignement-professionnel.apps.education.fr/videos/embed/4H3hUAFxFcAqfbGDt8YGH8?warningTitle=0&peertubeLink=0" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+    </div>
+    <div class="video-checklist">
+      <label class="vci"><input type="checkbox" class="vc" onchange="chkV()"> Je connais les symboles du Grafcet (étape, transition, réceptivité, action)</label>
+      <label class="vci"><input type="checkbox" class="vc" onchange="chkV()"> Je sais lire une séquence (étape initiale → actions → transition → étape suivante)</label>
+      <label class="vci"><input type="checkbox" class="vc" onchange="chkV()"> Je comprends le concept de synchronisation (ET) et de divergence/convergence</label>
+      <label class="vci"><input type="checkbox" class="vc" onchange="chkV()"> Je comprends les réceptivités booléennes (capteurs, conditions)</label>
+    </div>
+    <button class="video-start-btn" id="vstb" onclick="unlock()" disabled>🔒 Cochez tous les points pour débloquer le TP</button>
+  </div>
+</div>
+
+<!-- TP CONTENT -->
+<div id="tp" style="pointer-events:none;opacity:.4;user-select:none;filter:blur(1.5px);">
+
+<!-- ═══ INTRO GRAFCET ═══ -->
+<div class="section-block">
+  <div class="sh sh1"><div class="snum">📊</div><div class="stb"><h2>Rappel – Structure d'un Grafcet</h2><p>Symboles et notations utilisés dans ce TP</p></div></div>
+  <div class="section-body">
+    <div class="graf-legend">
+      <span class="gl etape">□ Étape numérotée</span>
+      <span class="gl etape-init">⊡ Étape initiale (double bordure)</span>
+      <span class="gl action">→ Action associée à l'étape</span>
+      <span class="gl transit">— Transition (trait horizontal)</span>
+      <span class="gl recept">🔢 Réceptivité (condition logique)</span>
+      <span class="gl synchro">═══ Synchronisation (double trait)</span>
+    </div>
+    <div class="graf-wrap">
+      <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg" font-family="'Source Code Pro',monospace" font-size="9">
+        <text x="270" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a3a6b" font-family="Barlow,sans-serif">Structure générale d'un Grafcet — symboles utilisés dans ce TP</text>
+        <!-- Étape initiale -->
+        <rect x="30" y="25" width="60" height="30" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <rect x="33" y="28" width="54" height="24" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+        <text x="60" y="45" text-anchor="middle" fill="#1e3a8a" font-weight="600">0</text>
+        <text x="100" y="44" fill="#888" font-size="8">← Étape initiale</text>
+        <!-- Lien vers étape suivante -->
+        <line x1="60" y1="55" x2="60" y2="70" stroke="#333" stroke-width="1.5"/>
+        <!-- Transition 1 -->
+        <line x1="40" y1="70" x2="80" y2="70" stroke="#f59e0b" stroke-width="2"/>
+        <text x="88" y="74" fill="#78350f" font-size="8">Départ cycle · /AU</text>
+        <!-- Lien -->
+        <line x1="60" y1="70" x2="60" y2="90" stroke="#333" stroke-width="1.5"/>
+        <!-- Étape 1 -->
+        <rect x="30" y="90" width="60" height="30" rx="2" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+        <text x="60" y="110" text-anchor="middle" fill="#064e3b" font-weight="600">1</text>
+        <!-- Action associée -->
+        <line x1="90" y1="105" x2="130" y2="105" stroke="#333" stroke-width="1"/>
+        <rect x="130" y="92" width="140" height="26" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="200" y="108" text-anchor="middle" fill="#064e3b" font-weight="600">S_S1C Sortir vérin dosette</text>
+        <text x="100" y="74" fill="#999" font-size="7" font-family="Barlow,sans-serif"></text>
+        <!-- Lien -->
+        <line x1="60" y1="120" x2="60" y2="140" stroke="#333" stroke-width="1.5"/>
+        <!-- Transition 2 -->
+        <line x1="40" y1="140" x2="80" y2="140" stroke="#f59e0b" stroke-width="2"/>
+        <text x="88" y="144" fill="#78350f" font-size="8">/E_1B1 · E_1B2</text>
+        <!-- Lien -->
+        <line x1="60" y1="140" x2="60" y2="160" stroke="#333" stroke-width="1.5"/>
+        <!-- Étape 2 -->
+        <rect x="30" y="160" width="60" height="30" rx="2" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+        <text x="60" y="180" text-anchor="middle" fill="#064e3b" font-weight="600">2</text>
+        <line x1="90" y1="175" x2="130" y2="175" stroke="#333" stroke-width="1"/>
+        <rect x="130" y="162" width="120" height="26" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="190" y="178" text-anchor="middle" fill="#064e3b" font-weight="600">S_R1C Rentrer vérin</text>
+        <!-- Synchro exemple -->
+        <text x="320" y="30" fill="#1a3a6b" font-size="9" font-weight="bold" font-family="Barlow,sans-serif">Synchronisation (ET) :</text>
+        <line x1="350" y1="42" x2="350" y2="55" stroke="#333" stroke-width="1.5"/>
+        <line x1="330" y1="55" x2="370" y2="55" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="330" y1="58" x2="370" y2="58" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="340" y1="58" x2="340" y2="75" stroke="#333" stroke-width="1.5"/>
+        <line x1="360" y1="58" x2="360" y2="75" stroke="#333" stroke-width="1.5"/>
+        <rect x="318" y="75" width="44" height="24" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="340" y="91" text-anchor="middle" fill="#4c1d95" font-weight="600">X</text>
+        <rect x="338" y="75" width="44" height="24" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="360" y="91" text-anchor="middle" fill="#4c1d95" font-weight="600">Y</text>
+        <text x="340" y="115" text-anchor="middle" fill="#888" font-size="8" font-family="Barlow,sans-serif">Attente que X et Y</text>
+        <text x="340" y="125" text-anchor="middle" fill="#888" font-size="8" font-family="Barlow,sans-serif">soient actives</text>
+        <!-- Divergence OU -->
+        <text x="440" y="30" fill="#1a3a6b" font-size="9" font-weight="bold" font-family="Barlow,sans-serif">Divergence (OU) :</text>
+        <line x1="470" y1="42" x2="470" y2="55" stroke="#333" stroke-width="1.5"/>
+        <line x1="455" y1="55" x2="485" y2="55" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="455" y1="55" x2="455" y2="68" stroke="#333" stroke-width="1.5"/>
+        <line x1="485" y1="55" x2="485" y2="68" stroke="#333" stroke-width="1.5"/>
+        <line x1="445" y1="68" x2="465" y2="68" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="475" y1="68" x2="495" y2="68" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="433" y="72" fill="#78350f" font-size="7">cond.A</text>
+        <text x="476" y="72" fill="#78350f" font-size="7">cond.B</text>
+        <rect x="433" y="75" width="44" height="24" rx="2" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+        <text x="455" y="91" text-anchor="middle" fill="#064e3b">A</text>
+        <rect x="463" y="75" width="44" height="24" rx="2" fill="#fde8e8" stroke="#e74c3c" stroke-width="2"/>
+        <text x="485" y="91" text-anchor="middle" fill="#c0392b">B</text>
+        <text x="460" y="115" text-anchor="middle" fill="#888" font-size="8" font-family="Barlow,sans-serif">Chemin A OU chemin B</text>
+        <!-- Renvoi -->
+        <text x="270" y="220" text-anchor="middle" fill="#888" font-size="9" font-family="Barlow,sans-serif">Renvoi : ⊙ = reprise à l'étape indiquée | Temporisation : T1/t↑=5s | Compteur : CPT.V≥3</text>
+        <text x="270" y="235" text-anchor="middle" fill="#1a3a6b" font-size="9" font-weight="bold" font-family="Barlow,sans-serif">Sur l'Ecolcafé : 6 graphes de postes + 1 graphe rotation + 1 graphe principal, synchronisés</text>
+      </svg>
+      <div class="graf-caption">📌 Rappel des symboles Grafcet utilisés dans tout le TP</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PARTIE 1 – BASES GRAFCET ═══ -->
+<div class="section-block">
+  <div class="sh sh1"><div class="snum">1</div><div class="stb"><h2>Bases du Grafcet</h2><p>Symboles, étapes, transitions, réceptivités | Q1 à Q5</p></div></div>
+  <div class="section-body">
+
+    <div class="qblock" id="qb1">
+      <div class="qlabel">Question 1 <span class="ctag">Définition</span></div>
+      <div class="qtext">Que représente une <strong>étape</strong> dans un Grafcet, et que représente une <strong>transition</strong> ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q1" value="a"> Une étape = une commande envoyée à un actionneur ; une transition = un capteur de fin de course</label>
+        <label class="oi"><input type="radio" name="q1" value="b"> Une étape = une pièce mécanique de la machine ; une transition = un capteur</label>
+        <label class="oi"><input type="radio" name="q1" value="c"> Une étape = un état stable de la partie opérative (une action est en cours ou le système attend) ; une transition = le passage conditionnel d'un état à un autre, franchie quand la réceptivité associée est vraie</label>
+        <label class="oi"><input type="radio" name="q1" value="d"> Une étape = un programme d'automatisme ; une transition = un changement de mode de marche</label>
+      </div>
+      <button class="vbtn" onclick="val(1)">✔ Valider</button>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qblock" id="qb2">
+      <div class="qlabel">Question 2 <span class="ctag">Étape initiale</span></div>
+      <div class="qtext">Sur l'Ecolcafé, l'étape initiale du graphe principal est l'<strong>étape %X1</strong>. Comment reconnaît-on graphiquement une étape initiale, et quelle est sa condition de départ ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q2" value="a"> Elle n'a pas de numéro car elle précède toute séquence</label>
+        <label class="oi"><input type="radio" name="q2" value="b"> Elle est représentée par un carré à double bordure (carré dans un carré) ; sur l'Ecolcafé, c'est l'état de repos initial, actif à la mise sous tension ou après réarmement</label>
+        <label class="oi"><input type="radio" name="q2" value="c"> Elle est toujours numérotée 0 par convention</label>
+        <label class="oi"><input type="radio" name="q2" value="d"> Elle est reconnaissable par sa couleur rouge ; elle démarre quand l'opérateur appuie sur le bouton Start</label>
+      </div>
+      <button class="vbtn" onclick="val(2)">✔ Valider</button>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qblock" id="qb3">
+      <div class="qlabel">Question 3 <span class="ctag">Réceptivités</span></div>
+      <div class="qtext">Dans le Grafcet du poste 1 de l'Ecolcafé, la réceptivité <code>/E_1B1 · E_1B2 · T1=2s</code> doit être vraie pour passer à l'étape suivante. Décodez cette réceptivité :</div>
+      <div class="info-box"><strong>Notation :</strong> <code>/E_1B1</code> = capteur 1B1 non activé (barre = NON logique) · <code>E_1B2</code> = capteur 1B2 activé · <code>T1=2s</code> = temporisation de 2 secondes écoulée · <code>·</code> = ET logique</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q3" value="a"> Le capteur 1B1 OU le capteur 1B2 est activé, après 2 secondes</label>
+        <label class="oi"><input type="radio" name="q3" value="b"> Le capteur 1B1 est activé ET la temporisation de 2 secondes est écoulée, indépendamment de 1B2</label>
+        <label class="oi"><input type="radio" name="q3" value="c"> Le capteur 1B1 n'est PAS activé (vérin rentré) ET le capteur 1B2 est activé (dosette présente) ET la temporisation de 2 secondes est écoulée : les 3 conditions doivent être vraies simultanément</label>
+        <label class="oi"><input type="radio" name="q3" value="d"> Le capteur 1B1 est activé ET le capteur 1B2 est inactif ET 2 secondes se sont écoulées</label>
+      </div>
+      <button class="vbtn" onclick="val(3)">✔ Valider</button>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qblock" id="qb4">
+      <div class="qlabel">Question 4 <span class="ctag">Actions</span></div>
+      <div class="qtext">Classez chaque action ou réceptivité de l'Ecolcafé dans la bonne catégorie :</div>
+      <table class="tbl">
+        <thead><tr><th>Élément</th><th style="width:200px;">Catégorie</th></tr></thead>
+        <tbody>
+          <tr><td><code>S_S1C</code> — Sortir vérin 1C (dépose dosette)</td>
+            <td><select id="t4a"><option value="">--</option><option value="A">Action (sortie automate)</option><option value="R">Réceptivité (condition)</option><option value="E">Étape</option></select></td></tr>
+          <tr><td><code>E_1B1</code> — Capteur fin de course vérin 1C sorti</td>
+            <td><select id="t4b"><option value="">--</option><option value="A">Action (sortie automate)</option><option value="R">Réceptivité (condition)</option><option value="E">Étape</option></select></td></tr>
+          <tr><td><code>%X31</code> — Numéro d'étape « Sortir vérin dépose »</td>
+            <td><select id="t4c"><option value="">--</option><option value="A">Action (sortie automate)</option><option value="R">Réceptivité (condition)</option><option value="E">Étape</option></select></td></tr>
+          <tr><td><code>S_2M1</code> — Marche moteur moulin à café</td>
+            <td><select id="t4d"><option value="">--</option><option value="A">Action (sortie automate)</option><option value="R">Réceptivité (condition)</option><option value="E">Étape</option></select></td></tr>
+          <tr><td><code>Café_vide</code> — Bit interne « moulin vide détecté »</td>
+            <td><select id="t4e"><option value="">--</option><option value="A">Action (sortie automate)</option><option value="R">Réceptivité (condition)</option><option value="E">Étape</option></select></td></tr>
+        </tbody>
+      </table>
+      <button class="vbtn" onclick="val(4)">✔ Valider</button>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div class="qblock" id="qb5">
+      <div class="qlabel">Question 5 <span class="ctag">Séquence</span></div>
+      <div class="qtext">Le Grafcet de l'Ecolcafé comporte plusieurs graphes exécutés <strong>en parallèle</strong> (graphe principal + graphes de postes + graphe rotation). Quel est le principe de cet Grafcet à graphes multiples ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q5" value="a"> Les graphes s'exécutent l'un après l'autre dans l'ordre numérique</label>
+        <label class="oi"><input type="radio" name="q5" value="b"> Les graphes de postes ne sont que des commentaires – le vrai Grafcet est dans le graphe principal</label>
+        <label class="oi"><input type="radio" name="q5" value="c"> Chaque graphe (poste 1, poste 3, poste 4…) s'exécute de façon indépendante mais synchronisée : une étape de synchronisation attend que tous les postes soient terminés avant d'autoriser la rotation du plateau. C'est la coordination de tâches parallèles.</label>
+        <label class="oi"><input type="radio" name="q5" value="d"> Un seul graphe s'exécute à la fois, les autres sont en attente</label>
+      </div>
+      <button class="vbtn" onclick="val(5)">✔ Valider</button>
+      <div class="fb" id="fb5"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ PARTIE 2 – GRAPHE PRINCIPAL ═══ -->
+<div class="section-block">
+  <div class="sh sh2"><div class="snum">2</div><div class="stb"><h2>Graphe Principal de l'Ecolcafé</h2><p>Modes de marche et transitions globales | Q6 à Q10</p></div></div>
+  <div class="section-body">
+
+    <div class="graf-wrap">
+      <svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" font-family="'Source Code Pro',monospace" font-size="8.5">
+        <text x="310" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a3a6b" font-family="Barlow,sans-serif">Graphe Principal – Ecolcafé Easycup</text>
+
+        <!-- %X1 étape initiale -->
+        <rect x="255" y="22" width="60" height="30" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <rect x="258" y="25" width="54" height="24" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+        <text x="285" y="43" text-anchor="middle" fill="#1e3a8a" font-weight="700" font-size="10">%X1</text>
+        <text x="325" y="42" fill="#555" font-size="8" font-family="Barlow,sans-serif">Écran sélection</text>
+
+        <!-- Transition → X2 (AU) -->
+        <line x1="285" y1="52" x2="285" y2="68" stroke="#333" stroke-width="1.5"/>
+        <line x1="265" y1="68" x2="305" y2="68" stroke="#f59e0b" stroke-width="2"/>
+        <text x="315" y="72" fill="#78350f" font-size="8">AU</text>
+
+        <!-- %X2 AU -->
+        <rect x="255" y="72" width="60" height="30" rx="2" fill="#fde8e8" stroke="#e74c3c" stroke-width="2"/>
+        <text x="285" y="92" text-anchor="middle" fill="#c0392b" font-weight="700" font-size="10">%X2</text>
+        <text x="325" y="89" fill="#555" font-size="8" font-family="Barlow,sans-serif">Arrêt d'urgence</text>
+
+        <!-- Transition → X3 (réarmement) -->
+        <line x1="285" y1="102" x2="285" y2="118" stroke="#333" stroke-width="1.5"/>
+        <line x1="265" y1="118" x2="305" y2="118" stroke="#f59e0b" stroke-width="2"/>
+        <text x="315" y="122" fill="#78350f" font-size="8">/AU · /Manu · Dcy</text>
+
+        <!-- %X3 Cycle auto -->
+        <rect x="255" y="122" width="60" height="30" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="285" y="142" text-anchor="middle" fill="#064e3b" font-weight="700" font-size="10">%X3</text>
+        <text x="325" y="139" fill="#555" font-size="8" font-family="Barlow,sans-serif">Cycle automatique</text>
+
+        <!-- Divergence OU depuis X3 -->
+        <line x1="285" y1="152" x2="285" y2="165" stroke="#333" stroke-width="1.5"/>
+        <line x1="165" y1="165" x2="405" y2="165" stroke="#f59e0b" stroke-width="2"/>
+        <!-- Branche gauche → X4 fin cycle -->
+        <line x1="165" y1="165" x2="165" y2="178" stroke="#333" stroke-width="1.5"/>
+        <line x1="145" y1="165" x2="185" y2="165" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="60" y="170" fill="#78350f" font-size="8">/AU · dem_fin_prod</text>
+        <!-- Branche droite → X6 Manuel -->
+        <line x1="405" y1="165" x2="405" y2="178" stroke="#333" stroke-width="1.5"/>
+        <line x1="385" y1="165" x2="425" y2="165" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="430" y="170" fill="#78350f" font-size="8">/AU · /Dcy · Manu</text>
+
+        <!-- %X4 Fin cycle auto -->
+        <rect x="135" y="178" width="60" height="30" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="165" y="198" text-anchor="middle" fill="#064e3b" font-weight="700" font-size="10">%X4</text>
+        <text x="60" y="200" fill="#555" font-size="8" font-family="Barlow,sans-serif">Fin Cycle auto</text>
+
+        <!-- %X6 Mode manuel -->
+        <rect x="375" y="178" width="60" height="30" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="405" y="198" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="10">%X6</text>
+        <text x="445" y="197" fill="#555" font-size="8" font-family="Barlow,sans-serif">Mode Manuel</text>
+
+        <!-- Transition X4 → X5 (fin_prod) -->
+        <line x1="165" y1="208" x2="165" y2="224" stroke="#333" stroke-width="1.5"/>
+        <line x1="145" y1="224" x2="185" y2="224" stroke="#f59e0b" stroke-width="2"/>
+        <text x="60" y="228" fill="#78350f" font-size="8">/AU · init_ok</text>
+
+        <!-- %X5 Init -->
+        <rect x="135" y="228" width="60" height="30" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="165" y="248" text-anchor="middle" fill="#78350f" font-weight="700" font-size="10">%X5</text>
+        <text x="70" y="247" fill="#555" font-size="8" font-family="Barlow,sans-serif">Init / Réarmement</text>
+
+        <!-- Transition X5 → X1 (Fin_prod) -->
+        <line x1="165" y1="258" x2="165" y2="275" stroke="#333" stroke-width="1.5"/>
+        <line x1="145" y1="275" x2="185" y2="275" stroke="#f59e0b" stroke-width="2"/>
+        <text x="60" y="279" fill="#78350f" font-size="8">Fin_prod</text>
+        <!-- Renvoi à X1 -->
+        <line x1="165" y1="275" x2="165" y2="295" stroke="#333" stroke-width="1.5"/>
+        <circle cx="165" cy="298" r="7" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="165" y="302" text-anchor="middle" fill="#333" font-size="8">X1</text>
+
+        <!-- AU depuis tout état (renvoi) -->
+        <line x1="315" y1="87" x2="350" y2="87" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="355" y="90" fill="#c0392b" font-size="7.5">AU</text>
+        <text x="355" y="100" fill="#c0392b" font-size="7.5">depuis tout état</text>
+        <text x="355" y="110" fill="#c0392b" font-size="7.5">F, A ou D</text>
+
+        <!-- Légende -->
+        <rect x="10" y="320" width="600" height="70" rx="6" fill="#f4f6f8" stroke="#ddd" stroke-width="1"/>
+        <text x="310" y="337" text-anchor="middle" font-size="9" font-weight="bold" fill="#1a3a6b" font-family="Barlow,sans-serif">Résumé du Graphe Principal — Ecolcafé</text>
+        <text x="20" y="352" fill="#333" font-size="8.5">%X1 : Écran sélection (état repos, choix recette)</text>
+        <text x="20" y="364" fill="#333" font-size="8.5">%X2 : Arrêt d'urgence (machine hors énergie)</text>
+        <text x="20" y="376" fill="#333" font-size="8.5">%X3 : Cycle automatique en cours (lance graphes de postes)</text>
+        <text x="310" y="352" fill="#333" font-size="8.5">%X4 : Fin de cycle (arrêt demandé, attente fin briquette)</text>
+        <text x="310" y="364" fill="#333" font-size="8.5">%X5 : Initialisation / Réarmement</text>
+        <text x="310" y="376" fill="#333" font-size="8.5">%X6 : Mode manuel (tests poste par poste)</text>
+      </svg>
+      <div class="graf-caption">📍 Graphe principal de l'Ecolcafé — transitions et états globaux</div>
+    </div>
+
+    <div class="qblock" id="qb6">
+      <div class="qlabel">Question 6 <span class="ctag">Lecture grafcet</span></div>
+      <div class="qtext">En observant le graphe principal, quelle étape est active lorsque l'opérateur appuie sur le bouton d'arrêt d'urgence depuis n'importe quel état de production ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q6" value="a"> %X4 — la machine termine le cycle en cours puis s'arrête</label>
+        <label class="oi"><input type="radio" name="q6" value="b"> %X1 — la machine revient à l'écran de sélection</label>
+        <label class="oi"><input type="radio" name="q6" value="c"> %X2 — l'état « Arrêt d'urgence » est activé depuis tout état A, F ou D : la machine passe hors énergie et toutes les actions des postes s'arrêtent</label>
+        <label class="oi"><input type="radio" name="q6" value="d"> %X3 — la machine continue en mode dégradé</label>
+      </div>
+      <button class="vbtn" onclick="val(6)">✔ Valider</button>
+      <div class="fb" id="fb6"></div>
+    </div>
+
+    <div class="qblock" id="qb7">
+      <div class="qlabel">Question 7 <span class="ctag">Transitions</span></div>
+      <div class="qtext">La transition entre %X1 et %X3 (lancement du cycle automatique) a la réceptivité <code>/AU · /Manu · Dcy</code>. Que signifie chaque terme, et pourquoi faut-il que /AU et /Manu soient vraies ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q7" value="a"> La réceptivité /AU suffit à elle seule, les autres conditions sont optionnelles</label>
+        <label class="oi"><input type="radio" name="q7" value="b"> /AU = arrêt d'urgence NON enfoncé (sécurité OK), /Manu = mode manuel NON sélectionné, Dcy = départ cycle demandé. Les trois doivent être vraies simultanément : pas de cycle auto si l'AU est actif ou si on est en mode réglage</label>
+        <label class="oi"><input type="radio" name="q7" value="c"> AU = bouton de marche, Manu = mode automatique, Dcy = départ cycle – ce sont trois conditions synonymes</label>
+        <label class="oi"><input type="radio" name="q7" value="d"> /AU = automate mis à jour, /Manu = maintenance non requise, Dcy = dosette comptée</label>
+      </div>
+      <button class="vbtn" onclick="val(7)">✔ Valider</button>
+      <div class="fb" id="fb7"></div>
+    </div>
+
+    <div class="qblock" id="qb8">
+      <div class="qlabel">Question 8 <span class="ctag">Divergence OU</span></div>
+      <div class="qtext">Depuis l'étape %X3 (Cycle auto), il y a une <strong>divergence OU</strong> vers %X4 (fin cycle) et %X6 (mode manuel). Quel est le principe de la divergence OU, et quel est son rôle ici ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q8" value="a"> Les deux branches %X4 et %X6 démarrent en même temps mais à des vitesses différentes</label>
+        <label class="oi"><input type="radio" name="q8" value="b"> La divergence OU signifie qu'une seule des deux branches sera activée selon la condition vraie en premier : soit l'opérateur demande l'arrêt de production (→ %X4 fin cycle), soit il bascule en mode manuel (→ %X6). Un seul chemin est possible à la fois.</label>
+        <label class="oi"><input type="radio" name="q8" value="c"> La divergence OU signifie que les deux étapes %X4 et %X6 sont actives simultanément</label>
+        <label class="oi"><input type="radio" name="q8" value="d"> La divergence OU n'existe pas en Grafcet – c'est uniquement une structure ET</label>
+      </div>
+      <button class="vbtn" onclick="val(8)">✔ Valider</button>
+      <div class="fb" id="fb8"></div>
+    </div>
+
+    <div class="qblock" id="qb9">
+      <div class="qlabel">Question 9 <span class="ctag">Retour cycle</span></div>
+      <div class="qtext">Après l'étape %X5 (initialisation), la réceptivité <code>Fin_prod</code> permet de retourner à %X1. Dans quel cas cette condition est-elle vraie, et pourquoi revient-on à %X1 plutôt qu'à %X3 ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q9" value="a"> Fin_prod est vraie uniquement en cas de défaut – la machine va en %X1 pour signaler l'erreur</label>
+        <label class="oi"><input type="radio" name="q9" value="b"> Fin_prod est vraie après chaque dosette produite pour incrémenter le compteur</label>
+        <label class="oi"><input type="radio" name="q9" value="c"> Fin_prod est vraie quand le nombre de dosettes demandées est atteint et la dernière dosette évacuée. On revient à %X1 (écran de sélection) et non %X3 car l'opérateur doit choisir une nouvelle recette ou relancer manuellement – ce n'est pas un redémarrage automatique</label>
+        <label class="oi"><input type="radio" name="q9" value="d"> Fin_prod est vraie dès que la machine est initialisée – on retourne à %X3 pour relancer automatiquement</label>
+      </div>
+      <button class="vbtn" onclick="val(9)">✔ Valider</button>
+      <div class="fb" id="fb9"></div>
+    </div>
+
+    <div class="qblock" id="qb10">
+      <div class="qlabel">Question 10 <span class="ctag">Modes</span></div>
+      <div class="qtext">Complétez le tableau en associant chaque événement de l'Ecolcafé à l'étape Grafcet correspondante :</div>
+      <table class="tbl">
+        <thead><tr><th>Situation observée</th><th style="width:180px;">Étape active</th></tr></thead>
+        <tbody>
+          <tr><td>L'opérateur sélectionne la recette « Arabica »</td>
+            <td><select id="t10a"><option value="">--</option><option value="X1">%X1 – Sélection</option><option value="X2">%X2 – Arrêt urgence</option><option value="X3">%X3 – Cycle auto</option><option value="X4">%X4 – Fin cycle</option><option value="X5">%X5 – Init</option><option value="X6">%X6 – Manuel</option></select></td></tr>
+          <tr><td>Le bouton AU rouge est pressé en pleine production</td>
+            <td><select id="t10b"><option value="">--</option><option value="X1">%X1 – Sélection</option><option value="X2">%X2 – Arrêt urgence</option><option value="X3">%X3 – Cycle auto</option><option value="X4">%X4 – Fin cycle</option><option value="X5">%X5 – Init</option><option value="X6">%X6 – Manuel</option></select></td></tr>
+          <tr><td>La machine produit des dosettes Nespresso en série</td>
+            <td><select id="t10c"><option value="">--</option><option value="X1">%X1 – Sélection</option><option value="X2">%X2 – Arrêt urgence</option><option value="X3">%X3 – Cycle auto</option><option value="X4">%X4 – Fin cycle</option><option value="X5">%X5 – Init</option><option value="X6">%X6 – Manuel</option></select></td></tr>
+          <tr><td>Le technicien actionne le vérin du poste 1 manuellement</td>
+            <td><select id="t10d"><option value="">--</option><option value="X1">%X1 – Sélection</option><option value="X2">%X2 – Arrêt urgence</option><option value="X3">%X3 – Cycle auto</option><option value="X4">%X4 – Fin cycle</option><option value="X5">%X5 – Init</option><option value="X6">%X6 – Manuel</option></select></td></tr>
+        </tbody>
+      </table>
+      <button class="vbtn" onclick="val(10)">✔ Valider</button>
+      <div class="fb" id="fb10"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ PARTIE 3 – GRAPHES DE POSTES ═══ -->
+<div class="section-block">
+  <div class="sh sh3"><div class="snum">3</div><div class="stb"><h2>Graphes de postes — Analyse détaillée</h2><p>Postes 1, 3, 4 de l'Ecolcafé | Q11 à Q16</p></div></div>
+  <div class="section-body">
+
+    <div class="graf-wrap">
+      <svg viewBox="0 0 820 460" xmlns="http://www.w3.org/2000/svg" font-family="'Source Code Pro',monospace" font-size="8">
+        <text x="410" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f4525" font-family="Barlow,sans-serif">Grafcet Poste 1 — Dépose dosette vide | Grafcet Poste 3 — Dosage café</text>
+
+        <!-- ══ GRAFCET POSTE 1 (gauche) ══ -->
+        <text x="130" y="32" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f4525" font-family="Barlow,sans-serif">POSTE 1 — Dépose dosette</text>
+        <!-- %X30 init -->
+        <rect x="100" y="40" width="60" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <rect x="103" y="43" width="54" height="22" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+        <text x="130" y="58" text-anchor="middle" fill="#1e3a8a" font-weight="700">%X30</text>
+        <text x="170" y="57" fill="#888" font-size="7.5">Init. poste 1</text>
+        <!-- Transition → 31 -->
+        <line x1="130" y1="68" x2="130" y2="82" stroke="#333" stroke-width="1.5"/>
+        <line x1="110" y1="82" x2="150" y2="82" stroke="#f59e0b" stroke-width="2"/>
+        <text x="168" y="86" fill="#78350f" font-size="7.5">%X13 · /E_1B3 · %X4</text>
+        <!-- %X31 -->
+        <rect x="100" y="86" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="130" y="104" text-anchor="middle" fill="#064e3b" font-weight="700">%X31</text>
+        <line x1="165" y1="100" x2="205" y2="100" stroke="#333" stroke-width="1"/>
+        <rect x="205" y="89" width="105" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="257" y="103" text-anchor="middle" fill="#064e3b">S_S1C Sortir vérin</text>
+        <!-- Transition 31→32 -->
+        <line x1="130" y1="114" x2="130" y2="128" stroke="#333" stroke-width="1.5"/>
+        <line x1="110" y1="128" x2="150" y2="128" stroke="#f59e0b" stroke-width="2"/>
+        <text x="168" y="132" fill="#78350f" font-size="7.5">/E_1B1 · E_1B2 · T=2s</text>
+        <!-- %X32 -->
+        <rect x="100" y="132" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="130" y="150" text-anchor="middle" fill="#064e3b" font-weight="700">%X32</text>
+        <line x1="165" y1="146" x2="205" y2="146" stroke="#333" stroke-width="1"/>
+        <rect x="205" y="135" width="110" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="260" y="149" text-anchor="middle" fill="#064e3b">S_R1C Rentrer vérin</text>
+        <!-- Divergence OU 32→33/34 -->
+        <line x1="130" y1="160" x2="130" y2="173" stroke="#333" stroke-width="1.5"/>
+        <line x1="90" y1="173" x2="170" y2="173" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="90" y1="173" x2="90" y2="186" stroke="#333" stroke-width="1.5"/>
+        <line x1="170" y1="173" x2="170" y2="186" stroke="#333" stroke-width="1.5"/>
+        <line x1="70" y1="173" x2="110" y2="173" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="150" y1="173" x2="190" y2="173" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="30" y="178" fill="#78350f" font-size="7">E_1B1·/E_1B2</text>
+        <text x="155" y="178" fill="#78350f" font-size="7">/E_1B1·/E_1B2</text>
+        <!-- %X33 défaut dosette -->
+        <rect x="60" y="186" width="60" height="28" rx="2" fill="#fde8e8" stroke="#e74c3c" stroke-width="2"/>
+        <text x="90" y="204" text-anchor="middle" fill="#c0392b" font-weight="700">%X33</text>
+        <text x="15" y="206" fill="#c0392b" font-size="7.5">Défaut</text>
+        <text x="15" y="215" fill="#c0392b" font-size="7.5">dosette</text>
+        <!-- %X34 synchro -->
+        <rect x="140" y="186" width="60" height="28" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="170" y="204" text-anchor="middle" fill="#4c1d95" font-weight="700">%X34</text>
+        <text x="205" y="204" fill="#4c1d95" font-size="7.5">Synchro</text>
+        <!-- Convergence OU -->
+        <line x1="90" y1="214" x2="90" y2="232" stroke="#333" stroke-width="1.5"/>
+        <line x1="170" y1="214" x2="170" y2="232" stroke="#333" stroke-width="1.5"/>
+        <line x1="65" y1="232" x2="195" y2="232" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="130" y1="232" x2="130" y2="245" stroke="#333" stroke-width="1.5"/>
+        <text x="40" y="244" fill="#78350f" font-size="7">Reg_def | /X13·/M101</text>
+        <!-- Renvoi X30 -->
+        <line x1="130" y1="245" x2="130" y2="262" stroke="#333" stroke-width="1.5"/>
+        <circle cx="130" cy="265" r="7" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="130" y="269" text-anchor="middle" fill="#333" font-size="8">X30</text>
+
+        <!-- ══ GRAFCET POSTE 3 (droite) ══ -->
+        <text x="570" y="32" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f4525" font-family="Barlow,sans-serif">POSTE 3 — Dosage café</text>
+        <!-- %X40 init -->
+        <rect x="540" y="40" width="60" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <rect x="543" y="43" width="54" height="22" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+        <text x="570" y="58" text-anchor="middle" fill="#1e3a8a" font-weight="700">%X40</text>
+        <!-- Transition →41 -->
+        <line x1="570" y1="68" x2="570" y2="82" stroke="#333" stroke-width="1.5"/>
+        <line x1="550" y1="82" x2="590" y2="82" stroke="#f59e0b" stroke-width="2"/>
+        <text x="600" y="86" fill="#78350f" font-size="7.5">%X17 · Reg_Pos:X2 · /café_vide</text>
+        <!-- %X41 approche vérin 3C -->
+        <rect x="540" y="86" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="570" y="104" text-anchor="middle" fill="#064e3b" font-weight="700">%X41</text>
+        <line x1="605" y1="100" x2="635" y2="100" stroke="#333" stroke-width="1"/>
+        <rect x="635" y="89" width="110" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="690" y="103" text-anchor="middle" fill="#064e3b">S_S3C Vérin approche</text>
+        <!-- Transition 41→42 -->
+        <line x1="570" y1="114" x2="570" y2="128" stroke="#333" stroke-width="1.5"/>
+        <line x1="550" y1="128" x2="590" y2="128" stroke="#f59e0b" stroke-width="2"/>
+        <text x="600" y="132" fill="#78350f" font-size="7.5">/E_3B1 · E_3B2 · T=0.5s</text>
+        <!-- %X42 moulin café -->
+        <rect x="540" y="132" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="570" y="150" text-anchor="middle" fill="#064e3b" font-weight="700">%X42</text>
+        <line x1="605" y1="146" x2="635" y2="146" stroke="#333" stroke-width="1"/>
+        <rect x="635" y="135" width="110" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="690" y="149" text-anchor="middle" fill="#064e3b">S_2M1 Moulin (T=Xsec)</text>
+        <!-- Transition 42→43 -->
+        <line x1="570" y1="160" x2="570" y2="174" stroke="#333" stroke-width="1.5"/>
+        <line x1="550" y1="174" x2="590" y2="174" stroke="#f59e0b" stroke-width="2"/>
+        <text x="600" y="178" fill="#78350f" font-size="7.5">T3 écoulé</text>
+        <!-- %X43 vérin tasseur -->
+        <rect x="540" y="178" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="570" y="196" text-anchor="middle" fill="#064e3b" font-weight="700">%X43</text>
+        <line x1="605" y1="192" x2="635" y2="192" stroke="#333" stroke-width="1"/>
+        <rect x="635" y="181" width="110" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="690" y="195" text-anchor="middle" fill="#064e3b">S_S2C Vérin tasseur</text>
+        <!-- Divergence OU : dosette OK / défaut -->
+        <line x1="570" y1="206" x2="570" y2="220" stroke="#333" stroke-width="1.5"/>
+        <line x1="510" y1="220" x2="630" y2="220" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="510" y1="220" x2="510" y2="233" stroke="#333" stroke-width="1.5"/>
+        <line x1="630" y1="220" x2="630" y2="233" stroke="#333" stroke-width="1.5"/>
+        <text x="440" y="227" fill="#78350f" font-size="7">Mini≤E_2B≤Maxi·T4</text>
+        <text x="635" y="227" fill="#e74c3c" font-size="7">E_2B hors tol.</text>
+        <!-- %X45 rentrer tasseur -->
+        <rect x="480" y="233" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="510" y="251" text-anchor="middle" fill="#064e3b" font-weight="700">%X45</text>
+        <text x="450" y="252" fill="#555" font-size="7">S_R2C</text>
+        <!-- %X44 défaut dosage -->
+        <rect x="600" y="233" width="60" height="28" rx="2" fill="#fde8e8" stroke="#e74c3c" stroke-width="2"/>
+        <text x="630" y="251" text-anchor="middle" fill="#c0392b" font-weight="700">%X44</text>
+        <text x="665" y="251" fill="#c0392b" font-size="7">Défaut</text>
+        <!-- Suite X45 → X46 →X47 synchro -->
+        <line x1="510" y1="261" x2="510" y2="275" stroke="#333" stroke-width="1.5"/>
+        <line x1="490" y1="275" x2="530" y2="275" stroke="#f59e0b" stroke-width="2"/>
+        <text x="440" y="279" fill="#78350f" font-size="7">/E_3B1·/E_3B2</text>
+        <line x1="510" y1="275" x2="510" y2="290" stroke="#333" stroke-width="1.5"/>
+        <rect x="480" y="290" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="510" y="308" text-anchor="middle" fill="#064e3b" font-weight="700">%X46</text>
+        <text x="450" y="308" fill="#555" font-size="7">S_R3C</text>
+        <line x1="510" y1="318" x2="510" y2="332" stroke="#333" stroke-width="1.5"/>
+        <line x1="490" y1="332" x2="530" y2="332" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="510" y1="332" x2="510" y2="347" stroke="#333" stroke-width="1.5"/>
+        <rect x="480" y="347" width="60" height="28" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="510" y="365" text-anchor="middle" fill="#4c1d95" font-weight="700">%X47</text>
+        <text x="450" y="365" fill="#4c1d95" font-size="7">Synchro</text>
+
+        <!-- Liaison X44 → X49 (acquit défaut) -->
+        <line x1="630" y1="261" x2="630" y2="290" stroke="#333" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <rect x="600" y="290" width="60" height="28" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="630" y="308" text-anchor="middle" fill="#78350f" font-weight="700">%X49</text>
+        <text x="665" y="308" fill="#78350f" font-size="7">CPT_DEF=0</text>
+
+        <!-- Légende bas -->
+        <rect x="10" y="395" width="800" height="55" rx="6" fill="#f4f6f8" stroke="#ddd" stroke-width="1"/>
+        <text x="410" y="410" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f4525" font-family="Barlow,sans-serif">Correspondance capteurs Ecolcafé</text>
+        <text x="20" y="424" fill="#333" font-size="8">E_1B1 = Fin de course vérin 1C sorti | E_1B2 = Présence dosette détectée | E_1B3 = Dosette dans plateau</text>
+        <text x="20" y="436" fill="#333" font-size="8">E_2B = Valeur cellule laser (%) | E_3B1 = FdC vérin 3C bas | E_3B2 = FdC vérin 3C haut</text>
+        <text x="20" y="448" fill="#333" font-size="8">S_S1C = Sortir vérin 1C | S_R1C = Rentrer | S_2M1 = Marche moulin | S_S2C = Sortir vérin tasseur | S_S3C = Sortir vérin approche</text>
+      </svg>
+      <div class="graf-caption">📍 Grafcets des postes 1 (dépose dosette) et 3 (dosage café) — à analyser pour Q11 à Q14</div>
+    </div>
+
+    <div class="qblock" id="qb11">
+      <div class="qlabel">Question 11 <span class="ctag">Lecture P1</span></div>
+      <div class="qtext">Dans le Grafcet du Poste 1, l'étape <strong>%X31</strong> est active et l'action <code>S_S1C</code> commande la sortie du vérin. Quand la transition vers %X32 est-elle franchie, et que se passe-t-il alors ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q11" value="a"> La transition vers %X32 ne peut jamais être franchie si E_1B1 est activé</label>
+        <label class="oi"><input type="radio" name="q11" value="b"> Quand le temps de 2 secondes s'écoule, indépendamment des capteurs</label>
+        <label class="oi"><input type="radio" name="q11" value="c"> Quand l'opérateur appuie sur le bouton de confirmation dosette</label>
+        <label class="oi"><input type="radio" name="q11" value="d"> Quand /E_1B1 · E_1B2 · T=2s est vraie, c'est-à-dire que le vérin 1C est sorti (1B1 non activé = sorti en butée), la dosette est détectée (1B2 activé) ET 2 secondes de stabilisation se sont écoulées. Alors %X31 se désactive et %X32 s'active : le vérin rentre (S_R1C).</label>
+      </div>
+      <button class="vbtn" onclick="val(11)">✔ Valider</button>
+      <div class="fb" id="fb11"></div>
+    </div>
+
+    <div class="qblock" id="qb12">
+      <div class="qlabel">Question 12 <span class="ctag">Défaut P1</span></div>
+      <div class="qtext">Dans le Poste 1, il y a une <strong>divergence OU</strong> après %X32 : soit vers %X33 (défaut dosette) soit vers %X34 (synchro). Quelle condition amène vers l'étape %X33 (défaut dosette), et que signifie ce défaut ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q12" value="a"> La temporisation T=2s est dépassée = défaut de vitesse vérin</label>
+        <label class="oi"><input type="radio" name="q12" value="b"> E_1B1 activé ET /E_1B2 = vérin sorti mais aucune dosette détectée : le magasin est vide ou la dosette n'est pas tombée. Après 3 essais consécutifs, l'alarme « Magasin vide » est déclenchée.</label>
+        <label class="oi"><input type="radio" name="q12" value="c"> E_1B1 activé = vérin sorti, dosette en place = fonctionnement normal</label>
+        <label class="oi"><input type="radio" name="q12" value="d"> /E_1B1 et /E_1B2 = vérin rentré et pas de dosette = état normal de l'étape initiale</label>
+      </div>
+      <button class="vbtn" onclick="val(12)">✔ Valider</button>
+      <div class="fb" id="fb12"></div>
+    </div>
+
+    <div class="qblock" id="qb13">
+      <div class="qlabel">Question 13 <span class="ctag">Dosage P3</span></div>
+      <div class="qtext">Dans le Grafcet du Poste 3, l'étape <strong>%X42</strong> active le moulin à café (<code>S_2M1</code>). La transition vers %X43 est <code>T3 écoulé</code>. Pourquoi utilise-t-on une temporisation pour contrôler le dosage plutôt qu'un capteur de poids ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q13" value="a"> Parce qu'un capteur de poids coûte trop cher pour cette machine</label>
+        <label class="oi"><input type="radio" name="q13" value="b"> Parce que le moulin tourne à vitesse variable et la temporisation compense les variations</label>
+        <label class="oi"><input type="radio" name="q13" value="c"> La temporisation est uniquement une sécurité pour éviter la surchauffe du moteur</label>
+        <label class="oi"><input type="radio" name="q13" value="d"> La quantité de café est proportionnelle au temps de fonctionnement du moulin (recette = durée). La temporisation T3 est réglable par recette (jusqu'à 50 recettes programmables). La cellule laser vérifie ensuite le résultat au niveau du tasseur – c'est un contrôle indirect mais efficace.</label>
+      </div>
+      <button class="vbtn" onclick="val(13)">✔ Valider</button>
+      <div class="fb" id="fb13"></div>
+    </div>
+
+    <div class="qblock" id="qb14">
+      <div class="qlabel">Question 14 <span class="ctag">Contrôle laser P3</span></div>
+      <div class="qtext">Après l'étape %X43 (vérin tasseur), il y a une divergence : si <code>Mini ≤ E_2B ≤ Maxi · T4</code> → vers %X45 (rentrer tasseur = dosette conforme). Si E_2B est hors tolérance → vers %X44 (défaut dosage). Expliquez le rôle de la cellule laser (E_2B) dans cette séquence.</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q14" value="a"> La cellule laser mesure la température du café pour éviter qu'il brûle</label>
+        <label class="oi"><input type="radio" name="q14" value="b"> La cellule laser détecte la présence ou l'absence de la dosette dans le plateau</label>
+        <label class="oi"><input type="radio" name="q14" value="c"> La cellule laser compte le nombre de dosettes produites pour mettre à jour le compteur</label>
+        <label class="oi"><input type="radio" name="q14" value="d"> La cellule laser 2B0 mesure le niveau de remplissage de la dosette (en %) en comparant la distance réfléchie. Si le niveau est dans la fourchette paramétrée (ex. 65% à 90%), la dosette est conforme et continue vers l'operculage. Sinon, elle sera éjectée au poste 5.</label>
+      </div>
+      <button class="vbtn" onclick="val(14)">✔ Valider</button>
+      <div class="fb" id="fb14"></div>
+    </div>
+
+    <div class="qblock" id="qb15">
+      <div class="qlabel">Question 15 <span class="ctag">Poste 4 opercule</span></div>
+      <div class="qtext">Le Grafcet du Poste 4 (operculage) comporte une étape <strong>« Chauffe OK ? »</strong> (%X51) avant de sortir le vérin d'operculage. Quelle est la réceptivité associée et pourquoi cette vérification est-elle indispensable ?</div>
+      <div class="ctx-box">Réceptivité poste 4 : <code>(%MW10 &gt;= (%MW1 – %MW21)) · (%MW10 &lt;= (%MW1 + %MW22))</code><br>%MW10 = température actuelle · %MW1 = consigne (170°C) · %MW21 = tolérance mini (5°C) · %MW22 = tolérance maxi (10°C)</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q15" value="a"> La vérification assure que la température est dans la fourchette 165°C à 180°C (170°C ±5/+10°C). Sans cette vérification, si la machine démarre à froid, l'opercule ne serait pas correctement soudé : mauvais scellage → dosette non conforme ou café humide.</label>
+        <label class="oi"><input type="radio" name="q15" value="b"> La vérification empêche le poste 4 de fonctionner quand la température est trop élevée</label>
+        <label class="oi"><input type="radio" name="q15" value="c"> %MW10 est le compteur de dosettes – la condition vérifie qu'on n'a pas atteint le nombre demandé</label>
+        <label class="oi"><input type="radio" name="q15" value="d"> La vérification sert uniquement à afficher la température sur l'écran</label>
+      </div>
+      <button class="vbtn" onclick="val(15)">✔ Valider</button>
+      <div class="fb" id="fb15"></div>
+    </div>
+
+    <div class="qblock" id="qb16">
+      <div class="qlabel">Question 16 <span class="ctag">Analyse séquence</span></div>
+      <div class="qtext">Remettez dans l'ordre les étapes du Poste 3 (dosage café) en les numérotant de 1 à 5 :</div>
+      <table class="tbl">
+        <thead><tr><th>Étape Grafcet</th><th>Action / Situation</th><th style="width:80px;">Ordre (1-5)</th></tr></thead>
+        <tbody>
+          <tr><td>%X40</td><td>Étape initiale — attente départ poste 3</td><td><input type="number" class="ni" id="n16a" min="1" max="5" placeholder="?"></td></tr>
+          <tr><td>%X41</td><td>Sortir vérin approche 3C (amener la dosette sous le moulin)</td><td><input type="number" class="ni" id="n16b" min="1" max="5" placeholder="?"></td></tr>
+          <tr><td>%X42</td><td>Marche moulin à café (dosage par temporisation)</td><td><input type="number" class="ni" id="n16c" min="1" max="5" placeholder="?"></td></tr>
+          <tr><td>%X43</td><td>Sortir vérin tasseur 2C + contrôle cellule laser</td><td><input type="number" class="ni" id="n16d" min="1" max="5" placeholder="?"></td></tr>
+          <tr><td>%X47</td><td>Étape de synchronisation — attente que tous les postes soient prêts</td><td><input type="number" class="ni" id="n16e" min="1" max="5" placeholder="?"></td></tr>
+        </tbody>
+      </table>
+      <button class="vbtn" onclick="val(16)">✔ Valider</button>
+      <div class="fb" id="fb16"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ PARTIE 4 – SYNCHRONISATION ═══ -->
+<div class="section-block">
+  <div class="sh sh4"><div class="snum">4</div><div class="stb"><h2>Synchronisation &amp; Bilan</h2><p>Grafcet rotation, coordination, calculs | Q17 à Q20</p></div></div>
+  <div class="section-body">
+
+    <div class="graf-wrap">
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" font-family="'Source Code Pro',monospace" font-size="8">
+        <text x="350" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b2c6f" font-family="Barlow,sans-serif">Synchronisation des 6 postes — Grafcet Auto + Rotation Plateau</text>
+
+        <!-- Graphe Auto - étape de synchro -->
+        <text x="350" y="30" text-anchor="middle" font-size="9" fill="#5b2c6f" font-family="Barlow,sans-serif">Étape de synchronisation : attente que les 6 postes soient tous à leur étape « Synchro »</text>
+        <!-- %X12 graphe auto -->
+        <rect x="310" y="38" width="80" height="30" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="350" y="57" text-anchor="middle" fill="#1e3a8a" font-weight="700">%X12 Auto</text>
+        <!-- Transition synchronisation -->
+        <line x1="350" y1="68" x2="350" y2="82" stroke="#333" stroke-width="1.5"/>
+        <line x1="280" y1="82" x2="420" y2="82" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="280" y1="85" x2="420" y2="85" stroke="#7c3aed" stroke-width="3"/>
+        <text x="350" y="100" text-anchor="middle" fill="#4c1d95" font-size="9" font-weight="bold">%X14·%X16·%X18·%X20·%X22·%X24</text>
+        <text x="350" y="112" text-anchor="middle" fill="#888" font-size="7.5">(Synchro P1·P2·P3·P4·P5·P6 = tous à leur étape Synchro)</text>
+        <line x1="350" y1="115" x2="350" y2="130" stroke="#333" stroke-width="1.5"/>
+        <!-- %X13 rotation -->
+        <rect x="310" y="130" width="80" height="30" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="350" y="149" text-anchor="middle" fill="#4c1d95" font-weight="700">%X13 Rot.</text>
+        <text x="400" y="149" fill="#4c1d95" font-size="8">Lance graphe Rotation</text>
+
+        <!-- Graphe rotation -->
+        <text x="130" y="172" text-anchor="middle" font-size="9" font-weight="bold" fill="#5b2c6f" font-family="Barlow,sans-serif">Grafcet Rotation du Plateau</text>
+        <!-- %X85 init rotation -->
+        <rect x="100" y="178" width="60" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <rect x="103" y="181" width="54" height="22" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+        <text x="130" y="196" text-anchor="middle" fill="#1e3a8a" font-weight="700">%X85</text>
+        <line x1="130" y1="206" x2="130" y2="218" stroke="#333" stroke-width="1.5"/>
+        <line x1="110" y1="218" x2="150" y2="218" stroke="#f59e0b" stroke-width="2"/>
+        <text x="170" y="222" fill="#78350f" font-size="7.5">%X11 · /%M18</text>
+        <!-- %X86 rentrer indexeur -->
+        <rect x="100" y="222" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="130" y="240" text-anchor="middle" fill="#064e3b" font-weight="700">%X86</text>
+        <line x1="165" y1="236" x2="195" y2="236" stroke="#333" stroke-width="1"/>
+        <rect x="195" y="225" width="120" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="255" y="239" text-anchor="middle" fill="#064e3b">S_R0C Rentrer indexeur</text>
+        <line x1="130" y1="250" x2="130" y2="262" stroke="#333" stroke-width="1.5"/>
+        <line x1="110" y1="262" x2="150" y2="262" stroke="#f59e0b" stroke-width="2"/>
+        <text x="170" y="266" fill="#78350f" font-size="7.5">E_0B1 · /E_0B2</text>
+        <!-- %X87 rotation moteur -->
+        <rect x="100" y="266" width="60" height="28" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="130" y="284" text-anchor="middle" fill="#064e3b" font-weight="700">%X87</text>
+        <line x1="165" y1="280" x2="195" y2="280" stroke="#333" stroke-width="1"/>
+        <rect x="195" y="269" width="120" height="22" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="255" y="283" text-anchor="middle" fill="#064e3b">0M1 Rotation moteur</text>
+
+        <!-- Résumé synchronisation -->
+        <rect x="430" y="160" width="260" height="110" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="560" y="178" text-anchor="middle" font-size="9" font-weight="bold" fill="#4c1d95" font-family="Barlow,sans-serif">Principe de synchronisation</text>
+        <text x="445" y="194" fill="#333" font-size="8">• Chaque poste a son graphe indépendant</text>
+        <text x="445" y="208" fill="#333" font-size="8">• Chaque graphe finit sur une étape "Synchro"</text>
+        <text x="445" y="222" fill="#333" font-size="8">• Quand les 6 postes sont à Synchro → ET</text>
+        <text x="445" y="236" fill="#333" font-size="8">• La rotation du plateau est autorisée</text>
+        <text x="445" y="250" fill="#333" font-size="8">• Après rotation → tous les postes repartent</text>
+        <text x="445" y="264" fill="#7c3aed" font-size="8" font-weight="bold">= Grafcet de coordination de tâches</text>
+      </svg>
+      <div class="graf-caption">📍 Synchronisation des 6 postes — le plateau ne tourne que lorsque tous les postes ont terminé leur séquence</div>
+    </div>
+
+    <div class="qblock" id="qb17">
+      <div class="qlabel">Question 17 <span class="ctag">Synchronisation</span></div>
+      <div class="qtext">La réceptivité de synchronisation <code>%X14 · %X16 · %X18 · %X20 · %X22 · %X24</code> est une convergence ET. Quelle est la signification concrète de cette condition sur l'Ecolcafé ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q17" value="a"> Les 6 étapes doivent être à zéro (désactivées) pour permettre la rotation</label>
+        <label class="oi"><input type="radio" name="q17" value="b"> La condition est vraie dès qu'un seul poste a terminé – les autres suivront</label>
+        <label class="oi"><input type="radio" name="q17" value="c"> Les 6 postes du plateau (P1: X14, P2: X16, P3: X18, P4: X20, P5: X22, P6: X24) doivent être simultanément à leur étape de synchronisation : cela garantit qu'aucun vérin n'est encore sorti avant que le plateau tourne, évitant toute collision mécanique</label>
+        <label class="oi"><input type="radio" name="q17" value="d"> Les 6 numéros d'étapes doivent être supérieurs à 14 pour que la rotation soit autorisée</label>
+      </div>
+      <button class="vbtn" onclick="val(17)">✔ Valider</button>
+      <div class="fb" id="fb17"></div>
+    </div>
+
+    <div class="qblock" id="qb18">
+      <div class="qlabel">Question 18 <span class="ctag">Rotation plateau</span></div>
+      <div class="qtext">Dans le Grafcet de rotation, l'étape %X86 commande <code>S_R0C</code> (rentrer vérin indexeur) <em>avant</em> la rotation du moteur (%X87 — <code>0M1</code>). Pourquoi cet ordre est-il impératif ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q18" value="a"> Le vérin doit être rentré pour libérer de la place pour la prochaine dosette</label>
+        <label class="oi"><input type="radio" name="q18" value="b"> L'ordre n'a pas d'importance – le vérin et le moteur peuvent fonctionner simultanément</label>
+        <label class="oi"><input type="radio" name="q18" value="c"> Pour économiser l'air comprimé : le vérin doit être rentré avant la rotation pour réduire la consommation</label>
+        <label class="oi"><input type="radio" name="q18" value="d"> L'indexeur (vérin d'immobilisation du plateau) doit être rentré (libéré) avant que le moteur de rotation démarre. Si le plateau tournait avec l'indexeur sorti, il y aurait un blocage mécanique ou un arrêt d'urgence par dépassement de couple.</label>
+      </div>
+      <button class="vbtn" onclick="val(18)">✔ Valider</button>
+      <div class="fb" id="fb18"></div>
+    </div>
+
+    <div class="qblock" id="qb19">
+      <div class="qlabel">Question 19 <span class="ctag">Calcul temps cycle</span></div>
+      <div class="qtext">Le cycle complet de l'Ecolcafé est synchronisé sur le poste le plus lent. Avec les données suivantes, calculez le temps de cycle théorique et la cadence horaire :</div>
+      <div class="ctx-box">
+        <strong>Données :</strong><br>
+        • Poste 1 (dépose) : T = 2.3 s &nbsp;|&nbsp; Poste 3 (dosage + tassage) : T = 4.5 s<br>
+        • Poste 4 (operculage 2.5s + découpe + déroulement) : T = 4.2 s<br>
+        • Poste 5 (évacuation mauvaise) : T = 1.8 s &nbsp;|&nbsp; Poste 6 (évacuation bonne) : T = 2.0 s<br>
+        • Rotation plateau : T = 1.5 s<br>
+        <em>Le cycle est cadencé sur le poste le plus lent + rotation.</em>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <span style="font-size:.88rem;">Poste le plus lent :</span>
+        <select id="n19ps" style="padding:6px 10px;border:2px solid var(--gris-clair);border-radius:8px;font-size:.88rem;font-family:'Barlow',sans-serif;">
+          <option value="">--</option><option value="P1">Poste 1 (2.3s)</option><option value="P3">Poste 3 (4.5s)</option><option value="P4">Poste 4 (4.2s)</option><option value="P5">Poste 5 (1.8s)</option>
+        </select>
+        <span style="font-size:.88rem;">Temps cycle = poste + rotation :</span>
+        <input type="number" class="ni" id="n19tc" placeholder="?s" step="0.1">
+        <span style="font-size:.88rem;">s &nbsp;→ Cadence :</span>
+        <input type="number" class="ni" id="n19cd" placeholder="?" step="1">
+        <span style="font-size:.88rem;">dosettes/heure</span>
+      </div>
+      <button class="vbtn" onclick="val(19)">✔ Valider</button>
+      <div class="fb" id="fb19"></div>
+    </div>
+
+    <div class="qblock" id="qb20">
+      <div class="qlabel">Question 20 <span class="ctag">Synthèse</span></div>
+      <div class="qtext">Rédigez une <strong>analyse complète du Grafcet de l'Ecolcafé</strong> en 6 à 8 lignes : décrivez le principe du graphe principal, les graphes de postes, la synchronisation, et expliquez comment ce Grafcet garantit la sécurité et la qualité des dosettes produites.</div>
+      <div class="ctx-box">
+        <strong>Votre réponse doit mentionner :</strong><br>
+        · Le graphe principal et ses 5 états (%X1 à %X6)<br>
+        · Les graphes de postes (séquences individuelles)<br>
+        · Le mécanisme de synchronisation avant rotation<br>
+        · Le rôle des étapes de défaut (%X33, %X44, %X57…)<br>
+        · Lien entre Grafcet et qualité des dosettes (contrôle laser, température operculage)
+      </div>
+      <textarea class="ti" id="a20" style="min-height:150px;" placeholder="Analyse du Grafcet Ecolcafé Easycup&#10;&#10;Graphe principal : L'Ecolcafé est gouvernée par un graphe principal à 5 états (%X1 sélection → %X2 AU → %X3 cycle auto → %X4 fin cycle → %X5 init). En %X3, 6 graphes de postes s'exécutent en parallèle.&#10;&#10;Graphes de postes : Chaque poste (1:dépose, 3:dosage, 4:operculage, 5:évac.mauvaise, 6:évac.bonne) a sa propre séquence indépendante avec ses actions (vérins, moteurs) et ses réceptivités (capteurs fin de course, temporisations).&#10;&#10;Synchronisation : Chaque graphe se termine sur une étape 'Synchro'. La convergence ET (%X14·%X16·%X18·%X20·%X22·%X24) garantit que tous les postes ont terminé avant de lancer la rotation. Cela évite toute collision mécanique.&#10;&#10;Sécurité et qualité : Les étapes de défaut (%X33 magasin vide, %X44 dosage hors tolérance, %X51 chauffe operculage) garantissent qu'aucune dosette non conforme ne passe aux étapes suivantes. La cellule laser au poste 3 et la régulation PID au poste 4 assurent la qualité du produit final."></textarea>
+      <button class="vbtn" onclick="val(20)">✔ Valider</button>
+      <div class="fb" id="fb20"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══ PARTIE 5 – CONCEPTS AVANCÉS GRAFCET ═══ -->
+<div class="section-block">
+  <div class="sh sh5"><div class="snum">5</div><div class="stb"><h2>Concepts Avancés – Modes, Forçage, Macro-étapes</h2><p>Notions approfondies du Grafcet appliquées à la Polyprod | Q21 à Q30</p></div></div>
+  <div class="section-body">
+
+    <div class="qblock" id="qb21">
+      <div class="qlabel">Question 21 <span class="ctag">Modes de marche</span></div>
+      <div class="qtext">La Polyprod dispose de plusieurs modes. Quel mode du graphe principal correspond à la <strong>marche en cycle réduit</strong>, par exemple pour étalonner la doseuse sans lancer l'étiqueteuse ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q21" value="a"> Mode %X2 (AU)</label>
+        <label class="oi"><input type="radio" name="q21" value="b"> Mode %X3 (cycle automatique complet)</label>
+        <label class="oi"><input type="radio" name="q21" value="c"> Aucun cycle réduit possible</label>
+        <label class="oi"><input type="radio" name="q21" value="d"> Mode %X7 (cycle réduit) – uniquement les étapes doseuse + vissage activées via forçage F/G_etiq:{}, l'étiqueteuse est mise en veille pendant les essais de calibration</label>
+      </div>
+      <button class="vbtn" onclick="val(21)">✔ Valider</button>
+      <div class="fb" id="fb21"></div>
+    </div>
+
+    <div class="qblock" id="qb22">
+      <div class="qlabel">Question 22 <span class="ctag">Forçage</span></div>
+      <div class="qtext">Lors d'un arrêt d'urgence sur la Polyprod, comment le Grafcet gère-t-il la doseuse remplie (~250 mL de produit dans le pot en cours) pour éviter le débordement ?</div>
+      <div class="warn-box"><strong>⚠ Problème :</strong> Si AU pendant le dosage, la pompe s'arrête, mais 250 mL de produit reste dans la conduite. À la reprise, ce produit doit être traité (purgé ou réinjecté).</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q22" value="a"> AU → forçage %X2 mais avant désénergisation totale, %X2a 'Fin dosage en cours' : termine le dosage du pot positionné sous la buse pour éviter le débordement. Puis F/G_postes:{} et fermeture vanne amont. Reprise propre.</label>
+        <label class="oi"><input type="radio" name="q22" value="b"> Pas de gestion spécifique</label>
+        <label class="oi"><input type="radio" name="q22" value="c"> Coupure immédiate, le produit reste dans la conduite</label>
+        <label class="oi"><input type="radio" name="q22" value="d"> La doseuse vide la conduite vers un bac de récupération</label>
+      </div>
+      <button class="vbtn" onclick="val(22)">✔ Valider</button>
+      <div class="fb" id="fb22"></div>
+    </div>
+
+    <div class="qblock" id="qb23">
+      <div class="qlabel">Question 23 <span class="ctag">Macro-étape</span></div>
+      <div class="qtext">La macro-étape <strong>« Dosage »</strong> de la Polyprod regroupe l'approche pot, ouverture buse, remplissage volumétrique, fermeture buse. Pourquoi cette encapsulation ?</div>
+      <div class="info-box"><strong>Macro-étape « Dosage » :</strong><br>· E : Pot en position dosage<br>· %X41 : Approche buse (descente vérin)<br>· %X42 : Ouverture vanne dosage<br>· %X43 : Comptage débit (Q ≥ 250 mL)<br>· %X44 : Fermeture vanne + remontée buse<br>· %X45 : Égouttage (2s)<br>· S : Pot rempli</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q23" value="a"> Format de pot unique imposé</label>
+        <label class="oi"><input type="radio" name="q23" value="b"> Vitesse augmentée</label>
+        <label class="oi"><input type="radio" name="q23" value="c"> Lisibilité graphe principal : on voit 'Dosage' au lieu de 5 étapes. Réutilisabilité : la même macro pour différents volumes (250 mL, 500 mL, 1L) avec un paramètre Q_consigne. Maintenance : modification isolée. Test : possible en mode manuel sur la macro entière.</label>
+        <label class="oi"><input type="radio" name="q23" value="d"> Coût matière réduit</label>
+      </div>
+      <button class="vbtn" onclick="val(23)">✔ Valider</button>
+      <div class="fb" id="fb23"></div>
+    </div>
+
+    <div class="qblock" id="qb24">
+      <div class="qlabel">Question 24 <span class="ctag">Étape escamotable</span></div>
+      <div class="qtext">La Polyprod gère plusieurs gammes de produits. Certaines (savon liquide) nécessitent un égouttage avant retrait de la buse, d'autres (gel hydroalcoolique) non. L'étape %X45 'Égouttage' est-elle escamotable ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q24" value="a"> Sauté si la T° dépasse 30°C</label>
+        <label class="oi"><input type="radio" name="q24" value="b"> Non, jamais escamotable</label>
+        <label class="oi"><input type="radio" name="q24" value="c"> Oui : si Recette = 'gel_hydro' (variable de configuration), Param_Egouttage = false. La réceptivité aval de %X45 est alors immédiatement vraie, l'étape est sautée. Pour Recette = 'savon_liq', Param_Egouttage = true, l'égouttage est réalisé. Flexibilité gamme.</label>
+        <label class="oi"><input type="radio" name="q24" value="d"> Sauté la nuit uniquement</label>
+      </div>
+      <button class="vbtn" onclick="val(24)">✔ Valider</button>
+      <div class="fb" id="fb24"></div>
+    </div>
+
+    <div class="qblock" id="qb25">
+      <div class="qlabel">Question 25 <span class="ctag">Temporisation</span></div>
+      <div class="qtext">Réceptivité <code>T2/X45/2s</code> de l'étape d'égouttage. Pourquoi 2 secondes ?</div>
+      <div class="mono-block">%X44 : Fermeture vanne dosage
+%X45 : Égouttage (buse encore au-dessus du pot)
+  → S_4Y1 électrovanne fermée
+  → POT_POS Maintenir pot sous buse
+──── T2/X45/2s ────
+%X46 : Remontée buse + libération pot
+</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q25" value="a"> 2 secondes = temps nécessaire pour que les dernières gouttes de produit dans la buse tombent dans le pot, sans tacher l'extérieur du pot. Sans égouttage : produit qui coule sur le pot lors de la remontée → produit qui colle aux étiquettes plus tard.</label>
+        <label class="oi"><input type="radio" name="q25" value="b"> Compteur de 2 pots</label>
+        <label class="oi"><input type="radio" name="q25" value="c"> Délai maximum</label>
+        <label class="oi"><input type="radio" name="q25" value="d"> 2 secondes = chauffage du produit</label>
+      </div>
+      <button class="vbtn" onclick="val(25)">✔ Valider</button>
+      <div class="fb" id="fb25"></div>
+    </div>
+
+    <div class="qblock" id="qb26">
+      <div class="qlabel">Question 26 <span class="ctag">Action conditionnelle</span></div>
+      <div class="qtext">L'action <code>S_4Y1 [%X42 · Q_actuel < Q_consigne]</code> pour la vanne de dosage. Interprétation ?</div>
+      <div class="info-box"><strong>Q :</strong> débit volumétrique cumulé mesuré par débitmètre 4F1</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q26" value="a"> Vanne ouverte (dosage en cours) UNIQUEMENT si %X42 active ET volume non encore atteint. Quand Q ≥ Q_consigne (ex. 250 mL), la vanne se ferme automatiquement même si l'étape %X42 reste active. Précision du dosage.</label>
+        <label class="oi"><input type="radio" name="q26" value="b"> Vanne ouverte si X42 OU Q<consigne</label>
+        <label class="oi"><input type="radio" name="q26" value="c"> Vanne ouverte si Q>consigne</label>
+        <label class="oi"><input type="radio" name="q26" value="d"> Vanne ouverte en permanence</label>
+      </div>
+      <button class="vbtn" onclick="val(26)">✔ Valider</button>
+      <div class="fb" id="fb26"></div>
+    </div>
+
+    <div class="qblock" id="qb27">
+      <div class="qlabel">Question 27 <span class="ctag">Action mémorisée</span></div>
+      <div class="qtext">L'éclairage de la zone caméra vision utilise <code>S_3H1↑ %X50 / S_3H1↓ %X55</code>. Utilité ?</div>
+      <div class="info-box"><strong>3H1 :</strong> LED blanche éclairage zone inspection caméra. Allumée pour inspection optique uniquement.</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q27" value="a"> LED allumée à l'entrée en zone vision (%X50 = approche poste vision), reste allumée pendant l'acquisition image (%X51-X54), éteinte à la sortie (%X55). Action mémorisée bistable : allumage uniquement pendant l'inspection. Économie énergétique + durée de vie LED.</label>
+        <label class="oi"><input type="radio" name="q27" value="b"> LED clignote pour signaler la production</label>
+        <label class="oi"><input type="radio" name="q27" value="c"> LED toujours allumée</label>
+        <label class="oi"><input type="radio" name="q27" value="d"> LED change de couleur</label>
+      </div>
+      <button class="vbtn" onclick="val(27)">✔ Valider</button>
+      <div class="fb" id="fb27"></div>
+    </div>
+
+    <div class="qblock" id="qb28">
+      <div class="qlabel">Question 28 <span class="ctag">Compteur</span></div>
+      <div class="qtext">La Polyprod doit signaler une <strong>alerte étiquettes faibles</strong> après 950 pots étiquetés (rouleau de 1000 étiquettes - 50 marge sécurité). Comment programmer ce comptage ?</div>
+      <div class="mono-block">CPT_ETIQ : compteur étiquettes utilisées
+%X75 : Pose étiquette
+  → S_ETIQ Activation rouleau
+  → +CPT_ETIQ
+──── CPT_ETIQ ≥ 950 ────
+%X90 : Alerte changement rouleau
+  → S_VO Voyant orange + msg IHM
+──── Bouton acquittement après changement ────
+  → CPT_ETIQ := 0
+</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q28" value="a"> Calcul par poids restant</label>
+        <label class="oi"><input type="radio" name="q28" value="b"> Compteur CPT_ETIQ incrémenté à %X75 (pose étiquette), comparé dans la réceptivité (CPT ≥ 950), alerte sur %X90 avec voyant + message IHM, RAZ par acquittement après changement de rouleau. Gestion préventive des consommables.</label>
+        <label class="oi"><input type="radio" name="q28" value="c"> Temporisation de 950 secondes</label>
+        <label class="oi"><input type="radio" name="q28" value="d"> 950 étapes successives</label>
+      </div>
+      <button class="vbtn" onclick="val(28)">✔ Valider</button>
+      <div class="fb" id="fb28"></div>
+    </div>
+
+    <div class="qblock" id="qb29">
+      <div class="qlabel">Question 29 <span class="ctag">Convergence ET</span></div>
+      <div class="qtext">Vrai ou Faux : Sur la Polyprod, le pot ne peut être étiqueté qu'après vérification simultanée du bon dosage (capteur vision 1) ET du bon vissage (couplemètre).</div>
+      <div class="info-box"><strong>Convergence ET avant étiquetage :</strong> %X70 (dosage OK · vol vérifié) · %X73 (vissage OK · couple dans tolérance)</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q29" value="V"> Faux</label>
+        <label class="oi"><input type="radio" name="q29" value="F"> Vrai</label>
+      </div>
+      <button class="vbtn" onclick="val(29)">✔ Valider</button>
+      <div class="fb" id="fb29"></div>
+    </div>
+
+    <div class="qblock" id="qb30">
+      <div class="qlabel">Question 30 <span class="ctag">Action à l'activation</span></div>
+      <div class="qtext">L'action <code>S_RAZ_DOSEUSE ↑ %X5</code> au démarrage. Que fait-elle ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q30" value="a"> Au front montant de %X5 (initialisation) : reset du débitmètre 4F1 (cumul = 0), fermeture toutes vannes, remontée vérin doseur, RAZ compteurs CPT_POTS et CPT_ETIQ, désactivation pompe. Initialisation propre.</label>
+        <label class="oi"><input type="radio" name="q30" value="b"> Action en boucle infinie</label>
+        <label class="oi"><input type="radio" name="q30" value="c"> Désactive X5</label>
+        <label class="oi"><input type="radio" name="q30" value="d"> Exécutée 5 fois</label>
+      </div>
+      <button class="vbtn" onclick="val(30)">✔ Valider</button>
+      <div class="fb" id="fb30"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ PARTIE 6 – ANALYSE & SYNTHÈSE APPROFONDIES ═══ -->
+<div class="section-block">
+  <div class="sh sh1"><div class="snum">6</div><div class="stb"><h2>Analyse approfondie &amp; Synthèse</h2><p>Diagnostic, calculs, sécurité, mapping GEMMA/SFC | Q31 à Q40</p></div></div>
+  <div class="section-body">
+
+    <div class="qblock" id="qb31">
+      <div class="qlabel">Question 31 <span class="ctag">Séquence dosage</span></div>
+      <div class="qtext">Ordonnez la séquence de dosage d'un pot sur la Polyprod :</div>
+      <div class="ctx-box"><strong>Étapes :</strong><br>· %X40 : Pot arrivé en position dosage<br>· %X41 : Approche buse (descente vérin)<br>· %X42 : Ouverture vanne + dosage volumétrique (250 mL)<br>· %X43 : Fermeture vanne (Q ≥ 250)<br>· %X44 : Remontée buse<br>· %X45 : Égouttage 2s<br>· %X46 : Libération pot vers vissage</div>
+      <table class="tbl">
+        <thead><tr><th>Étape</th><th style="width:150px;">Position</th></tr></thead>
+        <tbody>
+          <tr><td>%X40 Pot en position</td><td><select id="o31a"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr>
+          <tr><td>%X41 Approche buse</td><td><select id="o31b"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr>
+          <tr><td>%X42 Ouverture vanne + dosage</td><td><select id="o31c"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr>
+          <tr><td>%X43 Fermeture vanne</td><td><select id="o31d"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr>
+          <tr><td>%X45 Égouttage</td><td><select id="o31e"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr>
+        </tbody>
+      </table>
+      <button class="vbtn" onclick="val(31)">✔ Valider</button>
+      <div class="fb" id="fb31"></div>
+    </div>
+
+    <div class="qblock" id="qb32">
+      <div class="qlabel">Question 32 <span class="ctag">Réceptivité combinée</span></div>
+      <div class="qtext">La réceptivité <code>Q ≥ Q_consigne · /AU · /Bouchon_HS</code> pour passer du dosage au vissage. Décodez :</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q32" value="a"> Pas de logique</label>
+        <label class="oi"><input type="radio" name="q32" value="b"> Toutes les conditions doivent être fausses</label>
+        <label class="oi"><input type="radio" name="q32" value="c"> Volume atteint ET pas d'AU ET pas de problème détecté sur le bouchon en magasin amont. Triple verrouillage : qualité (volume) + sécurité (AU) + disponibilité matière (bouchon prêt). Si Bouchon_HS = true (magasin vide), on bloque ici pour ne pas laisser un pot rempli sans bouchon.</label>
+        <label class="oi"><input type="radio" name="q32" value="d"> Une seule des 3 conditions suffit</label>
+      </div>
+      <button class="vbtn" onclick="val(32)">✔ Valider</button>
+      <div class="fb" id="fb32"></div>
+    </div>
+
+    <div class="qblock" id="qb33">
+      <div class="qlabel">Question 33 <span class="ctag">Inter-graphes</span></div>
+      <div class="qtext">Le graphe de l'étiqueteuse communique avec le graphe principal et le graphe doseuse via les variables d'étape. Pourquoi ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q33" value="a"> Pour économiser de l'énergie LED</label>
+        <label class="oi"><input type="radio" name="q33" value="b"> Pour synchroniser les horloges</label>
+        <label class="oi"><input type="radio" name="q33" value="c"> L'étiqueteuse doit savoir : (1) %X3 = cycle auto actif (sinon en veille) ; (2) X70 (graphe doseuse) = pot bien dosé (sinon : pas d'étiquette posée car pot rebut, économie consommable). Communication inter-graphes essentielle pour la coordination.</label>
+        <label class="oi"><input type="radio" name="q33" value="d"> Aucune utilité</label>
+      </div>
+      <button class="vbtn" onclick="val(33)">✔ Valider</button>
+      <div class="fb" id="fb33"></div>
+    </div>
+
+    <div class="qblock" id="qb34">
+      <div class="qlabel">Question 34 <span class="ctag">Diagnostic</span></div>
+      <div class="qtext">La Polyprod produit des pots sur-dosés (260 mL au lieu de 250 mL). Analyse Grafcet ?</div>
+      <div class="warn-box"><strong>Réceptivité dosage :</strong> <code>Q ≥ Q_consigne</code> avec Q_consigne = 250 mL</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q34" value="a"> Désactiver le débitmètre</label>
+        <label class="oi"><input type="radio" name="q34" value="b"> Hypothèses : (1) Débitmètre 4F1 déréglé (mesure 240 quand réel 250) → étalonnage ; (2) Inertie de fermeture vanne (la vanne met 30 ms à se fermer, débit résiduel 10 mL) → ajuster consigne à 240 mL pour compenser ; (3) Pression amont trop forte (débit instantané élevé) → vérifier régulateur pression.</label>
+        <label class="oi"><input type="radio" name="q34" value="c"> Doubler la consigne à 500 mL</label>
+        <label class="oi"><input type="radio" name="q34" value="d"> Ignorer le sur-dosage</label>
+      </div>
+      <button class="vbtn" onclick="val(34)">✔ Valider</button>
+      <div class="fb" id="fb34"></div>
+    </div>
+
+    <div class="qblock" id="qb35">
+      <div class="qlabel">Question 35 <span class="ctag">Calcul production</span></div>
+      <div class="qtext">La Polyprod a un cycle de 4.2s par pot. Le client demande 800 pots/heure. Calculez le <strong>cycle requis</strong>, et déterminez si la machine peut tenir cette cadence (limite mécanique = 3.5s).</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:.88rem;min-width:200px;">Cycle requis (s) :</span><input type="number" class="ni" id="n35tc" placeholder="?" step="0.01"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:.88rem;min-width:200px;">Faisable ? (1=oui, 0=non) :</span><input type="number" class="ni" id="n35faisable" placeholder="?" step="0.01"></div>
+      </div>
+      <button class="vbtn" onclick="val(35)">✔ Valider</button>
+      <div class="fb" id="fb35"></div>
+    </div>
+
+    <div class="qblock" id="qb36">
+      <div class="qlabel">Question 36 <span class="ctag">Sécurité</span></div>
+      <div class="qtext">La Polyprod manipule un produit en pression (~3 bar). En cas d'AU, comment gérer la sécurité hydraulique ?</div>
+      <div class="warn-box"><strong>Risque :</strong> Vanne ouverte + AU brutal → produit qui continue à couler par inertie. Risque environnemental + glissade opérateur.</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q36" value="a"> Forçage avec étape %X2a 'Sécurisation circuit' : fermeture prioritaire de toutes les vannes (S_4Y1↓, S_5Y2↓...), décompression vers bac de récupération, puis %X2 désénergisation. Évite déversement et glissade sur produit.</label>
+        <label class="oi"><input type="radio" name="q36" value="b"> Coupure immédiate sans fermeture vannes</label>
+        <label class="oi"><input type="radio" name="q36" value="c"> Aucune gestion spécifique</label>
+        <label class="oi"><input type="radio" name="q36" value="d"> Maintien des vannes ouvertes</label>
+      </div>
+      <button class="vbtn" onclick="val(36)">✔ Valider</button>
+      <div class="fb" id="fb36"></div>
+    </div>
+
+    <div class="qblock" id="qb37">
+      <div class="qlabel">Question 37 <span class="ctag">Mode test</span></div>
+      <div class="qtext">Le technicien veut tester la précision du dosage sans produire de vrais pots (étalonnage doseuse). Comment ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q37" value="a"> Estimation à l'œil</label>
+        <label class="oi"><input type="radio" name="q37" value="b"> Lancement d'un cycle complet de 100 pots</label>
+        <label class="oi"><input type="radio" name="q37" value="c"> Mode manuel %X6 + sous-graphe G_etalon_doseuse : sélection 'Étalonnage doseuse' IHM, présentation d'un récipient de pesée (balance précise) sous la buse, dosage test (250 mL annoncés), pesée réelle (densité connue → volume réel), affichage écart, validation/ajustement consigne. Étalonnage métrologique.</label>
+        <label class="oi"><input type="radio" name="q37" value="d"> Démontage de la doseuse pour pesée externe</label>
+      </div>
+      <button class="vbtn" onclick="val(37)">✔ Valider</button>
+      <div class="fb" id="fb37"></div>
+    </div>
+
+    <div class="qblock" id="qb38">
+      <div class="qlabel">Question 38 <span class="ctag">GEMMA</span></div>
+      <div class="qtext">Mapping GEMMA → Grafcet pour la Polyprod :</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q38" value="a"> Aucune correspondance</label>
+        <label class="oi"><input type="radio" name="q38" value="b"> F1 (prod normale) → %X3 · F2 (marche prép initialisation) → %X5 · F4 (marche test) → %X6 · F5 (marche réduite) → %X7 · A1 (arrêt fin lot) → %X4 · A4 (arrêt obtenu) → %X1 · D1 (AU) → %X2 · D2 (défauts) → étapes %X33, %X44...  Architecture cohérente.</label>
+        <label class="oi"><input type="radio" name="q38" value="c"> Seul l'AU est mappé</label>
+        <label class="oi"><input type="radio" name="q38" value="d"> Tout passe par %X3</label>
+      </div>
+      <button class="vbtn" onclick="val(38)">✔ Valider</button>
+      <div class="fb" id="fb38"></div>
+    </div>
+
+    <div class="qblock" id="qb39">
+      <div class="qlabel">Question 39 <span class="ctag">SFC</span></div>
+      <div class="qtext">La Polyprod est pilotée par un automate Schneider M340 + Unity Pro. Comment se traduit le Grafcet papier en code automate ?</div>
+      <div class="options-list">
+        <label class="oi"><input type="radio" name="q39" value="a"> Tout en assembleur</label>
+        <label class="oi"><input type="radio" name="q39" value="b"> Le Grafcet ne se traduit pas</label>
+        <label class="oi"><input type="radio" name="q39" value="c"> Unity Pro supporte le SFC (Sequential Function Chart, IEC 61131-3). Le Grafcet papier est transposé directement : étapes SFC → blocs LD (ladder) ou ST (structured text), transitions → expressions booléennes. Optimisations Schneider : sections SFC + sections d'action FBD pour la communication terrain (Ethernet, capteurs intelligents).</label>
+        <label class="oi"><input type="radio" name="q39" value="d"> Pas de support SFC chez Schneider</label>
+      </div>
+      <button class="vbtn" onclick="val(39)">✔ Valider</button>
+      <div class="fb" id="fb39"></div>
+    </div>
+
+    <div class="qblock" id="qb40">
+      <div class="qlabel">Question 40 <span class="ctag">Synthèse approfondie</span></div>
+      <div class="qtext">Rédigez une <strong>analyse comparative du Grafcet de la Polyprod</strong> en 8 à 10 lignes : forces pour cette ligne de remplissage/étiquetage, mécanismes spécifiques (dosage volumétrique, étape escamotable par recette, comptage consommables), sécurité/qualité, limites.</div>
+      <div class="ctx-box"><strong>Votre réponse doit aborder :</strong><br>· Forces du Grafcet pour ligne séquentielle avec services parallèles (régulation, comptages)<br>· Mécanismes : macro-étape Dosage, action conditionnelle vanne, étape escamotable selon recette, comptage étiquettes/bouchons<br>· Communication inter-graphes (doseuse ↔ étiqueteuse via variables d'étape)<br>· Sécurité : AU avec fermeture vannes prioritaire (anti-déversement)<br>· Qualité : convergence ET dosage+vissage avant étiquetage<br>· Limites</div>
+      <textarea class="ti" id="a40" style="min-height:180px;" placeholder="Analyse comparative du Grafcet Polyprod
+
+Forces : La Polyprod est une ligne séquentielle (dosage → vissage → étiquetage) avec services parallèles (régulation pression, gestion consommables, caméra vision). Le Grafcet hiérarchique gère bien cette dualité : graphe principal pour le cycle, graphes auxiliaires pour les services. La macro-étape 'Dosage' encapsule les 5 étapes du remplissage volumétrique.
+
+Mécanismes spécifiques : Étape escamotable %X45 (égouttage) selon recette : produits liquides → activée, gels → sautée. Action conditionnelle S_4Y1 [%X42 · Q<Q_consigne] pour fermeture précise au volume cible. Compteurs CPT_ETIQ et CPT_BOUCHON pour gestion des consommables (alerte préventive avant rupture). Communication inter-graphes : l'étiqueteuse teste %X70 (graphe doseuse) pour ne pas étiqueter un rebut.
+
+Sécurité : AU avec fermeture vannes prioritaire (S_4Y1↓...) + décompression vers bac de récupération avant désénergisation. Évite déversement de produit pressurisé (3 bar) qui causerait glissade et contamination. Norme machine + HACCP.
+
+Qualité : Convergence ET (%X70·%X73) dosage OK + vissage OK avant étiquetage. Évite gaspillage étiquette sur rebut + traçabilité correcte. Le contrôle volumétrique via débitmètre 4F1 avec compensation inertie vanne (consigne = 240 pour 250 réels) atteint ±1 mL.
+
+Limites : Le cycle 4.2s est correct mais nécessite étalonnage régulier de la doseuse (norme NF E 15-094). Le Grafcet seul ne gère pas la précision métrologique : nécessité de sous-graphes d'étalonnage périodique. Pour traçabilité (lot, date, opérateur), couplage avec SCADA/MES indispensable."></textarea>
+      <button class="vbtn" onclick="val(40)">✔ Valider</button>
+      <div class="fb" id="fb40"></div>
+    </div>
+
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:22px;">
+  <button onclick="voirRes()" style="padding:12px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;">📤 Envoyer ma copie au professeur</button>
+</div>
+
+<div class="final-section" id="fsec" style="display:none;">
+  <h2>🎓 TP Grafcet Polyprod – Copie envoyée !</h2>
+  <p style="color:#555;font-size:.9rem;margin-top:6px;">Votre analyse a été enregistrée. Le professeur analysera vos réponses.</p>
+  <div id="csumm" style="margin:14px 0;"></div>
+  <div style="background:var(--accent-clair);border-radius:10px;padding:14px 18px;margin:16px 0;text-align:left;font-size:.87rem;line-height:1.8;">
+    <strong style="color:var(--accent);">📌 Pour envoyer votre copie :</strong><br>
+    <b>1 —</b> Sélectionnez votre classe · <b>2 —</b> Téléchargez le PDF · <b>3 —</b> Envoyez-le via NextCloud
+  </div>
+  <select id="cenv" style="padding:9px 13px;border:2px solid var(--gris-clair);border-radius:8px;font-size:.93rem;font-family:'Barlow',sans-serif;background:#fff;margin-bottom:10px;">
+    <option value="">-- Classe --</option>
+    <option>2PMIA1</option><option>2PMIA2</option><option>2PMIA3</option><option>2PMIA4</option><option>2PMIA5</option>
+    <option>1PLP</option><option>TPLP</option><option>1CIP G1</option><option>1CIP G2</option><option>2CIP G1</option><option>2CIP G2</option>
+  </select><br>
+  <button class="sbtn pdf" onclick="genPDF()">📄 Télécharger PDF</button>
+  <button class="sbtn" onclick="envNC()">📤 Envoyer NextCloud</button>
+  <div id="ss"></div>
+</div>
+
+</div><!-- /tp -->
+</div><!-- /container -->
+
+<script>
+var unlocked=false,paused=false,started=false,secs=7200;
+var scores={},tStart=Date.now(),keyN=0,pasteN=0,mouseN=0,qStart={},qDur={},inactN=0,lastAct=Date.now(),inactList=[];
+var TOTAL=40;
+var qThemes={1:'Définition',2:'Étape initiale',3:'Réceptivités',4:'Actions/Réceptivités',5:'Graphes parallèles',6:'Lecture G.P.',7:'Transitions',8:'Divergence OU',9:'Retour cycle',10:'Correspondance états',11:'Lecture P1',12:'Défaut P1',13:'Dosage P3',14:'Contrôle laser P3',15:'Chauffe P4',16:'Ordre séquence P3',17:'Synchronisation',18:'Rotation plateau',19:'Calcul cadence',20:'Synthèse Grafcet',21:'Modes de marche',22:'Forçage',23:'Macro-étape',24:'Étape escamotable',25:'Temporisation',26:'Action conditionnelle',27:'Action mémorisée',28:'Compteur',29:'Convergence ET',30:'Action à l\'activation',31:'Séquence dosage',32:'Réceptivité combinée',33:'Inter-graphes',34:'Diagnostic',35:'Calcul production',36:'Sécurité',37:'Mode test',38:'GEMMA',39:'SFC',40:'Synthèse approfondie'};
+
+function chkV(){var cs=document.querySelectorAll('.vc'),n=cs.length,c=0;cs.forEach(function(x){if(x.checked)c++;});var b=document.getElementById('vstb');if(c===n){b.disabled=false;b.textContent='▶ Commencer le TP Grafcet Polyprod';}else{b.disabled=true;b.textContent='🔒 Cochez tous les points ('+c+'/'+n+')';}}
+
+function unlock(){
+  var ok=true;
+  [['nom','hn'],['prn','hp'],['cls','hc']].forEach(function(p){
+    var el=document.getElementById(p[0]),v=el.tagName==='SELECT'?el.value:el.value.trim();
+    if(!v){el.classList.add('fe');document.getElementById(p[1]).classList.add('show');ok=false;}
+    else{el.classList.remove('fe');document.getElementById(p[1]).classList.remove('show');}
+  });
+  if(!ok){document.getElementById('nom').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(unlocked)return;unlocked=true;
+  var c=document.getElementById('tp');c.style.pointerEvents='';c.style.opacity='';c.style.userSelect='';c.style.filter='';
+  var b=document.getElementById('vstb');b.disabled=true;b.textContent='✅ TP déverrouillé !';b.style.background='#6c757d';
+  startTimer();
+  setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});},300);
+}
+function startTimer(){if(started)return;started=true;setInterval(function(){if(paused||secs<=0)return;secs--;var h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;document.getElementById('timer').textContent=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(secs<600)document.getElementById('timer').classList.add('urgent');},1000);}
+function togglePause(){paused=!paused;document.getElementById('pbtn').textContent=paused?'▶':'⏸';document.getElementById('timer').style.opacity=paused?'0.5':'1';}
+document.addEventListener('keyup',function(){keyN++;});
+document.addEventListener('paste',function(){pasteN++;});
+// Tracking comportemental étendu
+var _mmTimer=null;
+document.addEventListener('mousemove',function(){mouseN++;markAct();});
+document.addEventListener('keydown',function(){markAct();});
+document.addEventListener('click',function(){markAct();});
+document.addEventListener('scroll',function(){markAct();},{passive:true});
+function markAct(){var now=Date.now();if(now-lastAct>60000){inactN++;inactList.push({dur:Math.round((now-lastAct)/1000),at:new Date(lastAct).toLocaleTimeString('fr-FR')});}lastAct=now;}
+// Premier interaction sur une question = démarre le timer
+function _onQInteract(e){var qb=e.target.closest('.qblock');if(!qb)return;var id=qb.id.replace('qb','');if(!qStart[id])qStart[id]=Date.now();markAct();}
+document.addEventListener('focusin',_onQInteract);
+document.addEventListener('click',_onQInteract);
+function recordQTime(id){if(qStart[id]&&!qDur[id])qDur[id]=Date.now()-qStart[id];}
+
+var CORRECT={1:'c',2:'b',3:'c',5:'c',6:'c',7:'b',8:'b',9:'c',11:'d',12:'b',13:'d',14:'d',15:'a',17:'c',18:'d',21:'d',22:'a',23:'c',24:'c',25:'a',26:'a',27:'a',28:'b',29:'F',30:'a',32:'c',33:'c',34:'b',36:'a',37:'c',38:'b',39:'c'};
+var MSG={
+  1:{ok:'Correct ! Une étape représente un état stable (un ou plusieurs actionneurs sont commandés ou la machine attend une condition). La transition est le passage conditionnel : elle est franchie quand la réceptivité est vraie → l\'étape amont se désactive, l\'étape aval s\'active.',nok:'Une étape = état stable de la P.O. (ex. : "vérin sorti", "moulin en marche"). Une transition = passage conditionnel entre deux états (franchie quand la réceptivité est vraie).'},
+  2:{ok:'Correct ! L\'étape initiale se reconnaît graphiquement par son double contour (carré dans un carré). Sur l\'Ecolcafé, %X1 est l\'état initial actif à la mise sous tension ou après réarmement – c\'est l\'état de repos où l\'opérateur choisit sa recette.',nok:'L\'étape initiale = double carré (carré dans un carré). Elle est active à la mise sous tension. Sur l\'Ecolcafé, %X1 = écran de sélection de recette.'},
+  3:{ok:'Correct ! La réceptivité /E_1B1 · E_1B2 · T1=2s signifie : (NON capteur 1B1 = vérin 1C sorti, donc 1B1 pas activé) ET (capteur 1B2 activé = dosette détectée dans le plateau) ET (temporisation 2s écoulée). Les 3 conditions simultanément vraies → transition franchie.',nok:'Décodage : /E_1B1 = vérin 1C sorti (1B1 pas activé, la barre = NON) · E_1B2 = dosette détectée (activé) · T1=2s = 2 secondes de stabilisation. Le ET logique (·) impose que les 3 conditions soient simultanément vraies.'},
+  5:{ok:'Correct ! L\'Ecolcafé utilise un Grafcet multi-graphes (coordination de tâches) : chaque poste a son propre graphe qui s\'exécute en parallèle. Une étape de synchronisation attend que tous les postes soient terminés avant d\'autoriser la rotation du plateau. C\'est le principe de la convergence ET.',nok:'L\'Ecolcafé a des graphes de postes parallèles (P1, P3, P4, P5, P6, Rotation). Chaque graphe s\'exécute indépendamment mais tous convergent vers une étape de synchronisation. La rotation du plateau n\'a lieu que quand tous les postes sont synchronisés.'},
+  6:{ok:'Correct ! En cas d\'appui sur le bouton AU (ou ouverture d\'une porte), %X2 s\'active depuis n\'importe quel état. Toutes les actions des postes s\'arrêtent immédiatement. Pour reprendre : fermer les 4 portes, déverrouiller l\'AU, appuyer sur Réarmement → %X5 (init).',nok:'Quand le bouton AU est pressé, %X2 "Arrêt d\'urgence" s\'active immédiatement depuis n\'importe quel état A, F ou D. La machine passe hors énergie. Reprise : %X5 (init/réarmement) → %X1 (sélection) → %X3 (cycle auto).'},
+  7:{ok:'Correct ! /AU = arrêt d\'urgence non enfoncé (sécurité OK). /Manu = mode manuel non sélectionné (on est bien en mode auto). Dcy = départ cycle demandé (opérateur a appuyé). Les 3 conditions doivent être simultanément vraies pour lancer le cycle automatique.',nok:'/AU = pas d\'AU actif · /Manu = pas en mode réglage · Dcy = départ cycle demandé. Si l\'AU est actif ou si on est en mode réglage, le cycle auto ne peut pas démarrer – c\'est la sécurité.'},
+  8:{ok:'Correct ! La divergence OU propose plusieurs chemins alternatifs : un seul sera pris selon la première condition vraie. Ici depuis %X3 : soit "arrêt demandé" → %X4 (fin cycle propre), soit "bascule en mode manuel" → %X6. Les deux ne peuvent pas être actifs simultanément.',nok:'Divergence OU : une seule branche est choisie selon la condition vraie. Ici : soit %X4 (fin de cycle demandé par l\'opérateur), soit %X6 (bascule mode manuel). C\'est différent de la divergence ET où toutes les branches s\'activent.'},
+  9:{ok:'Correct ! Fin_prod est vraie quand le nombre de dosettes programmé est atteint et que la dernière dosette est correctement évacuée. On revient à %X1 (sélection) et pas à %X3 car l\'opérateur doit valider la prochaine production – pas de relance automatique.',nok:'Fin_prod = lot terminé (compteur atteint + dernière dosette évacuée). Retour à %X1 (sélection) et non %X3 pour forcer l\'opérateur à choisir la prochaine recette ou confirmer le relancement.'},
+  11:{ok:'Correct ! La transition X31→X32 est franchie quand : vérin 1C sorti (/E_1B1 = 1B1 non activé car le vérin est en butée basse → convention : activé = vérin rentré) ET dosette détectée (E_1B2 activé) ET 2s de stabilisation. Alors %X31 se désactive et %X32 active S_R1C (rentrer vérin).',nok:'La transition X31→X32 est franchie quand les 3 conditions sont vraies : vérin sorti (/E_1B1) + dosette présente (E_1B2) + temporisation 2s. Alors %X31 se désactive (fin de S_S1C) et %X32 s\'active (début de S_R1C).'},
+  12:{ok:'Correct ! Vers %X33 (défaut) : E_1B1 activé (vérin sorti, en butée) ET /E_1B2 (pas de dosette détectée). Cela signifie que le vérin est sorti mais aucune dosette n\'est tombée → magasin vide ou blocage. Après 3 tentatives consécutives : alarme "Magasin dosette vide".',nok:'%X33 Défaut = vérin sorti (E_1B1) mais aucune dosette (/ E_1B2). Le magasin est vide ou la dosette ne tombe pas. Après 3 échecs consécutifs → alarme et arrêt de production.'},
+  13:{ok:'Correct ! La quantité de café est contrôlée par la durée de fonctionnement du moulin (T3 = temps de dosage, paramétré par recette). Ce n\'est pas un capteur de poids mais une méthode indirecte. La cellule laser au poste 3 valide le résultat en mesurant le niveau de remplissage de la dosette tassée.',nok:'La durée T3 du moulin détermine la quantité de café. Chaque recette a son propre T3. La cellule laser vérifie ensuite le résultat (% de remplissage) pour valider ou rejeter la dosette.'},
+  14:{ok:'Correct ! La cellule laser 2B0 mesure la hauteur du café tassé dans la dosette par réflexion optique. La valeur E_2B représente le pourcentage de remplissage. Si 65% ≤ E_2B ≤ 90% (fourchette recette) → dosette conforme → poste 4. Sinon → poste 5 évacuation.',nok:'La cellule laser mesure le % de remplissage de la dosette tassée. Si la valeur est dans la fourchette programmée (Mini≤E_2B≤Maxi), la dosette continue vers l\'operculage. Sinon, elle est évacuée comme rebut au poste 5.'},
+  15:{ok:'Correct ! La condition de chauffe assure que la température est entre 165°C et 180°C avec 60 secondes de stabilisation. Sans cette vérification, l\'opercule serait mal soudé si la machine est froide, compromettant l\'étanchéité et la qualité du café.',nok:'L\'étape "Chauffe OK" vérifie que T° ∈ [165°C ; 180°C] stabilisée 60s. Sans cette condition, un démarrage à froid produirait des dosettes mal operculées (mauvaise étanchéité → café humide ou contamination).'},
+  17:{ok:'Correct ! %X14 · %X16 · %X18 · %X20 · %X22 · %X24 signifie que les 6 postes sont simultanément à leur étape de synchronisation. Cela garantit qu\'aucun vérin n\'est sorti avant la rotation du plateau → sécurité mécanique absolue. La rotation n\'a lieu que quand tous les postes ont terminé leur cycle.',nok:'Cette réceptivité en ET signifie que les 6 postes doivent TOUS être à leur étape de synchro simultanément. Cela garantit qu\'aucun actuateur n\'est encore en mouvement quand le plateau tourne.'},
+  18:{ok:'Correct ! L\'indexeur est un vérin pneumatique qui bloque le plateau en position précise (positionnement des dosettes sous chaque poste). Il doit être rentré (libéré) avant la rotation pour éviter un blocage mécanique. L\'ordre Rentrer indexeur → Rotation est impératif pour la sécurité de la machine.',nok:'L\'indexeur bloque le plateau en position. Il doit être libéré (rentré) avant la rotation du moteur. Si le moteur tournait avec l\'indexeur sorti → blocage mécanique → AU par surcouple.'},
+  21:{ok:'Correct ! Mode cycle réduit %X7 : seule une partie de la machine fonctionne (doseuse + vissage), l\'étiqueteuse est forcée à l\'arrêt. Permet l\'étalonnage doseuse sans gaspiller d\'étiquettes ni perturber la caméra vision. Possible grâce au forçage Grafcet sélectif.',nok:'Mode cycle réduit %X7 = activation partielle (doseuse seule). Forçage F/G_etiq:{} pour mettre l\'étiqueteuse en veille. Permet calibrations et essais ciblés sans gaspillage.'},
+  22:{ok:'Correct ! AU séquencé pour la doseuse : étape %X2a termine le pot en cours (évite débordement), puis fermeture vanne amont et AU complet %X2. Sans ça : produit qui déborde du pot, gaspillage et nettoyage. Le Grafcet gère bien ces situations transitoires.',nok:'AU séquencé doseuse : %X2a finit le dosage en cours → ferme vanne → %X2 AU final. Évite débordement et perte produit. Le Grafcet hiérarchique permet ce type de gestion transitoire.'},
+  23:{ok:'Correct ! Macro-étape Dosage : lisibilité, paramétrabilité (volumes différents avec Q_consigne), maintenance, testabilité. Architecture moderne du Grafcet pour machines diversifiées (gammes de produits multiples).',nok:'Macro-étape = encapsulation paramétrable. Permet réutilisation (multiples volumes), lisibilité, maintenance ciblée. Adaptée aux machines avec gammes de produits variées.'},
+  24:{ok:'Correct ! Étape escamotable selon recette. Évite la modification du Grafcet pour chaque gamme de produit : la même structure s\'adapte par paramètres. Architecture flexible pour les machines polyvalentes.',nok:'Étape escamotable selon recette/paramètre. Évite la duplication de Grafcet pour différentes gammes. Architecture flexible et maintenable.'},
+  25:{ok:'Correct ! Égouttage 2s = temps pour les dernières gouttes de produit tombent dans le pot et non sur l\'extérieur. Évite la contamination du pot et des étiquettes en aval. Qualité produit + propreté machine.',nok:'Égouttage 2s = temps pour gouttes résiduelles. Sans : produit sur l\'extérieur du pot → étiquettes qui collent mal, machine sale. Qualité + maintenance.'},
+  26:{ok:'Correct ! Action conditionnelle : dosage contrôlé par volume. La vanne se ferme dès Q_consigne atteint, sans attendre la transition (qui peut prendre quelques ms supplémentaires). Précision volumétrique au mL près. Évite le sur-dosage.',nok:'Action conditionnelle S_4Y1 [%X42 · Q<Q_consigne] = vanne ouverte si étape active ET volume non atteint. Fermeture instantanée à l\'atteinte du volume cible. Précision ±1 mL.'},
+  27:{ok:'Correct ! Action mémorisée pour éclairage caméra : SET %X50 (entrée zone), RESET %X55 (sortie). Allumée pendant inspection uniquement. Économie énergie + durée LED + pas d\'éblouissement opérateur quand pas nécessaire.',nok:'Action mémorisée bistable : SET en entrée zone, RESET en sortie. LED allumée pendant inspection uniquement. Économie énergétique et durée de vie.'},
+  28:{ok:'Correct ! Compteur consommable : incrémentation à chaque pose, alerte à 950 (marge 50 étiquettes), RAZ après changement. Évite la rupture en cours de production : marge de sécurité de 50 pots permet à l\'opérateur de préparer le changement.',nok:'Compteur consommable CPT_ETIQ avec marge de sécurité (alerte à 950/1000). Permet préparation changement rouleau sans arrêt brutal de production.'},
+  29:{ok:'Correct ! VRAI : convergence ET (%X70·%X73) avant étiquetage. Évite d\'étiqueter un pot mal dosé ou mal vissé (coût étiquette gaspillée + traçabilité erronée). Sécurise la qualité produit final.',nok:'Vrai : convergence ET dosage OK + vissage OK avant étiquetage. Évite gaspillage étiquette sur pot défectueux + traçabilité correcte. Logique qualité.'},
+  30:{ok:'Correct ! Action à l\'activation : RAZ propre à l\'initialisation. Important pour la doseuse : remise à zéro du débitmètre cumulé (sinon dosages erronés). Initialisation propre du système.',nok:'Action à l\'activation (↑) : RAZ doseuse (compteurs, vannes, vérins) à l\'initialisation. Critique pour la précision dosage (débitmètre = 0).'},
+  31:{ok:'Parfait ! Séquence correcte : pot en position → approche buse (descente pour limiter mousse/projection) → ouverture vanne + dosage → fermeture quand Q atteint → égouttage (gouttes résiduelles). Séquence optimisée qualité + propreté.',nok:'Ordre correct : %X40 → %X41 (approche pour éviter projection) → %X42 (dosage) → %X43 (fermeture précise) → %X45 (égouttage). Approche descend la buse pour limiter mousse et éclaboussures.'},
+  32:{ok:'Correct ! Triple verrouillage : Q ≥ consigne (qualité), /AU (sécurité), /Bouchon_HS (matière). Évite un pot rempli laissé ouvert si plus de bouchons en stock. Anticipation logistique intégrée au Grafcet.',nok:'Q≥consigne · /AU · /Bouchon_HS : qualité ET sécurité ET disponibilité bouchon. Anticipation : pas de pot ouvert si magasin bouchons vide. Logistique intégrée.'},
+  33:{ok:'Correct ! Communication inter-graphes : étiqueteuse coordonnée avec graphe principal (%X3) + graphe doseuse (%X70). Évite gaspillage étiquettes sur rebuts + démarrage uniquement en cycle auto. Coordination essentielle.',nok:'Variables d\'étape (%X3, %X70) testées par graphe étiqueteuse : coordination inter-processus, économie consommables (pas d\'étiquette sur rebut). Architecture coordonnée.'},
+  34:{ok:'Correct ! Diagnostic structuré : (1) Calibration capteur, (2) Compensation inertie vanne, (3) Pression amont. La fermeture vanne n\'est pas instantanée : il faut anticiper. Méthode utilisée dans l\'industrie : consigne ajustée = Q_consigne - dérive_mesurée.',nok:'Diagnostic sur-dosage : étalonnage débitmètre, inertie vanne fermeture (anticipation), pression amont. Solution opérationnelle : consigne = 250 - 10 = 240 si dérive 10 mL constante.'},
+  35:{ok:'Correct ! Cycle requis = 3600/800 = 4.5 s. Limite mécanique 3.5 s. Donc 4.5 > 3.5 → FAISABLE (la machine peut même aller plus vite jusqu\'à 3.5s = 1028 pots/h). La machine est sur-dimensionnée pour cette commande. Avec cycle actuel 4.2s : 857 pots/h, donc déjà au-delà des 800 demandés.',nok:'Cycle requis = 3600/800 = 4.5s. Limite 3.5s. 4.5 > 3.5 → OUI faisable. Mieux : cycle actuel 4.2s permet 857 pots/h. Marge confortable. Calcul important pour engagements commerciaux.'},
+  36:{ok:'Correct ! AU avec sécurisation circuit hydraulique : fermeture vannes prioritaire + décompression vers bac, puis désénergisation. Évite déversement produit (glissade opérateur, contamination zone). Norme machine + bonnes pratiques HACCP.',nok:'AU séquencé : fermeture vannes → décompression → désénergisation. Évite déversement produit pressurisé. Sécurité opérateur (glissade) et environnement (contamination).'},
+  37:{ok:'Correct ! Sous-graphe d\'étalonnage : dosage test avec mesure externe (balance), calcul écart, ajustement consigne. Méthode métrologique : étalonnage régulier obligatoire pour précision dosage industriel (norme NF E 15-094). Le Grafcet rend ce processus reproductible.',nok:'Sous-graphe d\'étalonnage : test contrôlé avec mesure externe (balance), ajustement automatique. Méthode métrologique reproductible. Norme dosage industriel.'},
+  38:{ok:'Correct ! Mapping complet Polyprod : F1→%X3, F2→%X5, F4→%X6, F5→%X7, A1→%X4, A4→%X1, D1→%X2, D2→étapes défaut. La Polyprod a même un mode F5 (cycle réduit) → %X7, peu commun. Architecture en cohérence avec la grille GEMMA.',nok:'GEMMA → Grafcet Polyprod : F1→%X3, F2→%X5, F4→%X6, F5→%X7 (cycle réduit), A1→%X4, A4→%X1, D1→%X2. Mapping étendu (avec F5). Cohérence spec/programme.'},
+  39:{ok:'Correct ! Schneider M340 + Unity Pro = SFC IEC 61131-3 + ladder/ST/FBD combinés. Transposition directe du Grafcet papier vers le programme. Sections d\'action pour communication terrain (capteurs, variateurs Ethernet TCP/IP, ASi pour les actionneurs simples).',nok:'Schneider M340 + Unity Pro : SFC + sections d\'action (LD/ST/FBD). Transposition directe Grafcet → programme. Communication terrain via Ethernet/ASi. Architecture moderne.'},
+  40:{ok:'Analyse enregistrée. Aborder : (1) Forces pour ligne séquentielle + services parallèles, (2) Mécanismes : macro-étape dosage, étape escamotable par recette, actions conditionnelles, compteurs consommables, (3) Communication inter-graphes, (4) Sécurité AU avec fermeture vannes, (5) Qualité par convergence ET, (6) Limites métrologiques + couplage SCADA.',nok:''}
+};
+
+function setFB(id,ok,okM,nokM){recordQTime(id);
+  scores['q'+id]=(ok?1:0);
+  var el=document.getElementById('fb'+id);
+  if(ok){el.className='fb ok show';el.innerHTML='<span class="fb-icon">✅</span><div>'+okM+'</div>';}
+  else{el.className='fb nok show';el.innerHTML='<span class="fb-icon">❌</span><div><strong>À revoir.</strong> '+nokM+'</div>';}
+  disQ(id);updScore();
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+  if(document.querySelectorAll('.fb.show').length>=TOTAL)setTimeout(showFinal,600);
+}
+function disQ(id){var b=document.getElementById('qb'+id);if(b)b.querySelectorAll('input,select,textarea,button.vbtn').forEach(function(e){e.disabled=true;});}
+function updScore(){
+  var done=document.querySelectorAll('.fb.show').length;
+  document.getElementById('pfill').style.width=(done/TOTAL*100)+'%';
+  document.getElementById('ptxt').textContent=done+' / '+TOTAL+' questions validées';
+  [[10,'m1'],[20,'m2'],[30,'m3'],[39,'m4']].forEach(function(j){if(done>=j[0])document.getElementById(j[1]).classList.add('done');});
+  if(done>=TOTAL)document.getElementById('m5').classList.add('done');
+}
+
+function val(id){
+  if(!unlocked){alert('Regardez d\'abord la vidéo.');return;}
+  var ok_m=MSG[id]?MSG[id].ok:'Bonne réponse !';
+  var nok_m=MSG[id]?MSG[id].nok:'Réponse incorrecte.';
+  var ca=CORRECT[id];
+  if(ca){
+    var v=document.querySelector('input[name="q'+id+'"]:checked');
+    if(!v){alert('Sélectionnez une réponse.');return;}
+    var ok=v.value===ca;
+    document.querySelectorAll('input[name="q'+id+'"]').forEach(function(r){var li=r.closest('.oi');if(r.value===ca)li.classList.add('correct');else if(r.checked&&!ok)li.classList.add('incorrect');});
+    setFB(id,ok,ok_m,nok_m);
+    return;
+  }
+  if(id===4){valT4();return;}
+  if(id===10){valT10();return;}
+  if(id===16){valN16();return;}
+  if(id===19){valN19();return;}
+  if(id===20){valTxt20();return;}
+  if(id===31){valOrder31();return;}
+  if(id===35){valNum35();return;}
+  if(id===40){valTxt40();return;}
+}
+
+function valT4(){
+  var c={t4a:'A',t4b:'R',t4c:'E',t4d:'A',t4e:'R'},ok=true;
+  Object.keys(c).forEach(function(k){var el=document.getElementById(k);el.classList.remove('ok','nok');if(el.value===c[k])el.classList.add('ok');else{el.classList.add('nok');ok=false;}el.disabled=true;});
+  setFB(4,ok,'Parfait ! S_S1C et S_2M1 = Actions (sorties automate qui commandent les actionneurs). E_1B1 et Café_vide = Réceptivités (capteurs ou conditions logiques). %X31 = Étape (état numéroté du Grafcet).','Correction : Actions = S_S1C (sortie vérin) et S_2M1 (marche moulin). Réceptivités = E_1B1 (capteur) et Café_vide (bit interne). Étape = %X31 (numéro d\'état). Un Grafcet sépare clairement les actions (ce que fait la machine) des conditions (quand passe-t-on à l\'étape suivante).');
+}
+
+function valT10(){
+  var c={t10a:'X1',t10b:'X2',t10c:'X3',t10d:'X6'},ok=true;
+  Object.keys(c).forEach(function(k){var el=document.getElementById(k);el.classList.remove('ok','nok');if(el.value===c[k])el.classList.add('ok');else{el.classList.add('nok');ok=false;}el.disabled=true;});
+  setFB(10,ok,'Parfait ! Sélection recette → %X1. AU pressé → %X2 (depuis tout état). Dosettes en production → %X3. Technicien en mode test → %X6. Le graphe principal gère tous les modes de fonctionnement de la machine.','Correction : sélection recette → %X1. AU → %X2. Production en cours → %X3. Mode manuel → %X6. Le graphe principal est le chef d\'orchestre : il détermine quel mode est actif et lance les graphes de postes.');
+}
+
+function valN16(){
+  var c={n16a:1,n16b:2,n16c:3,n16d:4,n16e:5},ok=true;
+  Object.keys(c).forEach(function(k){
+    var el=document.getElementById(k);
+    el.classList.remove('ok','nok');
+    if(parseInt(el.value)===c[k])el.classList.add('ok');
+    else{el.classList.add('nok');ok=false;}
+    el.disabled=true;
+  });
+  setFB(16,ok,'Parfait ! Ordre correct : 1-Init %X40 → 2-Approche vérin 3C %X41 → 3-Moulin %X42 → 4-Tasseur %X43 → 5-Synchro %X47. La séquence est logique : amener la dosette sous le moulin, doser, tasser et contrôler, puis synchroniser avec les autres postes.','Ordre correct : %X40 (init) → %X41 (approche 3C) → %X42 (moulin) → %X43 (tasseur+laser) → %X47 (synchro). Cette séquence garantit que la dosette est bien en position avant le dosage, et que le contrôle laser se fait après tassage (hauteur de café stable).');
+}
+
+function valN19(){
+  var ps=document.getElementById('n19ps').value;
+  var tc=parseFloat(document.getElementById('n19tc').value);
+  var cd=parseInt(document.getElementById('n19cd').value);
+  var okP=ps==='P3',okT=Math.abs(tc-6.0)<=0.2,okC=Math.abs(cd-600)<=10;
+  var ok=okP&&okT&&okC;
+  document.getElementById('n19ps').style.borderColor=okP?'var(--vert)':'var(--rouge)';
+  document.getElementById('n19tc').classList.add(okT?'ok':'nok');
+  document.getElementById('n19cd').classList.add(okC?'ok':'nok');
+  setFB(19,ok,'Correct ! Poste le plus lent = P3 (4.5s). Temps cycle = 4.5s + 1.5s rotation = 6.0 s/dosette. Cadence = 3600s ÷ 6s = 600 dosettes/heure. En pratique la notice mentionne un temps de cycle de 8s (avec les temps de chauffe et de synchronisation réels) → ~450 dosettes/heure.','Calcul : poste le plus lent = P3 (4.5s). Temps cycle = 4.5 + 1.5 = 6.0 s. Cadence = 3600 ÷ 6 = 600 dosettes/heure théorique. En pratique ~450/h (pertes dues aux synchros et temps de chauffe).');
+}
+
+function valTxt20(){
+  var txt=document.getElementById('a20').value.trim();
+  if(txt.length<100){alert('Rédigez une analyse plus complète (min 100 caractères).');return;}
+  document.getElementById('a20').classList.add('ok');
+  setFB(20,true,'Analyse enregistrée. Un bon compte-rendu Grafcet mentionne : graphe principal (%X1-X6), graphes de postes parallèles, synchronisation convergence ET, étapes de défaut, rôle du contrôle qualité (cellule laser, température).','');
+}
+
+
+function valOrder31(){
+  var c={o31a:1,o31b:2,o31c:3,o31d:4,o31e:5},ok=true;
+  Object.keys(c).forEach(function(k){var el=document.getElementById(k);el.classList.remove('ok','nok');if(parseInt(el.value)===c[k])el.classList.add('ok');else{el.classList.add('nok');ok=false;}el.disabled=true;});
+  setFB(31,ok,'Parfait ! Séquence correcte : pot en position → approche buse (descente pour limiter mousse/projection) → ouverture vanne + dosage → fermeture quand Q atteint → égouttage (gouttes résiduelles). Séquence optimisée qualité + propreté.','Ordre correct : %X40 → %X41 (approche pour éviter projection) → %X42 (dosage) → %X43 (fermeture précise) → %X45 (égouttage). Approche descend la buse pour limiter mousse et éclaboussures.');
+}
+function valNum35(){
+  var ok=true;
+  var v_n35tc=parseFloat(document.getElementById('n35tc').value);var ok_n35tc=Math.abs(v_n35tc-4.5)<=0.1;document.getElementById('n35tc').classList.add(ok_n35tc?'ok':'nok');document.getElementById('n35tc').disabled=true;if(!ok_n35tc)ok=false;
+  var v_n35faisable=parseFloat(document.getElementById('n35faisable').value);var ok_n35faisable=Math.abs(v_n35faisable-1)<=0.0001;document.getElementById('n35faisable').classList.add(ok_n35faisable?'ok':'nok');document.getElementById('n35faisable').disabled=true;if(!ok_n35faisable)ok=false;
+  setFB(35,ok,'Correct ! Cycle requis = 3600/800 = 4.5 s. Limite mécanique 3.5 s. Donc 4.5 > 3.5 → FAISABLE (la machine peut même aller plus vite jusqu\'à 3.5s = 1028 pots/h). La machine est sur-dimensionnée pour cette commande. Avec cycle actuel 4.2s : 857 pots/h, donc déjà au-delà des 800 demandés.','Cycle requis = 3600/800 = 4.5s. Limite 3.5s. 4.5 > 3.5 → OUI faisable. Mieux : cycle actuel 4.2s permet 857 pots/h. Marge confortable. Calcul important pour engagements commerciaux.');
+}
+function valTxt40(){
+  var txt=document.getElementById('a40').value.trim();
+  if(txt.length<150){alert('Rédigez une analyse plus complète (min 150 caractères).');return;}
+  document.getElementById('a40').classList.add('ok');
+  setFB(40,true,'Analyse enregistrée. Aborder : (1) Forces pour ligne séquentielle + services parallèles, (2) Mécanismes : macro-étape dosage, étape escamotable par recette, actions conditionnelles, compteurs consommables, (3) Communication inter-graphes, (4) Sécurité AU avec fermeture vannes, (5) Qualité par convergence ET, (6) Limites métrologiques + couplage SCADA.','');
+}
+
+function voirRes(){
+  var ok=true;
+  [['nom','hn'],['prn','hp'],['cls','hc']].forEach(function(p){
+    var el=document.getElementById(p[0]),v=el.tagName==='SELECT'?el.value:el.value.trim();
+    if(!v){el.classList.add('fe');document.getElementById(p[1]).classList.add('show');ok=false;}
+  });
+  if(!ok){document.getElementById('nom').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  showFinal();
+}
+
+function showFinal(){
+  var cls=document.getElementById('cls').value||'',ce=document.getElementById('cenv');if(ce&&cls)ce.value=cls;
+  var isCIP=['1CIP G1','1CIP G2','2CIP G1','2CIP G2'].indexOf(cls)>=0;
+  var isPMIA=['2PMIA1','2PMIA2','2PMIA3','2PMIA4','2PMIA5'].indexOf(cls)>=0;
+  var cps=isCIP?['CP02','CP05']:isPMIA?['CP1.1','CP3.3']:['CP02','CP05'];
+  var qdesc=isCIP?{'CP02':"S'informer et analyser le système (Q1-Q20)",'CP05':'Recueillir et exploiter des données techniques (Q21-Q40)'}:isPMIA?{'CP1.1':"Décoder l'organisation de l'installation (Q1-Q20)",'CP3.3':"Assurer le suivi de la production (Q21-Q40)"}:{'CP02':"S'informer et analyser (Q1-Q20)",'CP05':'Suivi de production et données techniques (Q21-Q40)'};
+  // Q1-Q20 = compétence 1, Q21-Q40 = compétence 2
+  var qsets=[[],[]]; for(var i=1;i<=20;i++)qsets[0].push(i); for(var i=21;i<=40;i++)qsets[1].push(i);
+  function pct(qs){var o=0;qs.forEach(function(n){if(scores['q'+n]===1)o++;});return qs.length?o/qs.length:0;}
+  function lvl(r){if(r>=.90)return 6;if(r>=.75)return 5;if(r>=.60)return 4;if(r>=.40)return 3;if(r>=.20)return 2;return 1;}
+  var PN_LBL=['','Maitrise insuffisante','Début de maitrise','Maitrise fragile','Presque maitrise','Maitrise satisfaisante','Très bonne maitrise'];
+  var PN_BG=['','#EE0000','#FFC000','#FFFF00','#92D050','#4EA72E','#275317'];
+  var PN_TC=['','#fff','#333','#333','#1a3a00','#fff','#fff'];
+  var html='<div>';
+  cps.slice(0,2).forEach(function(cp,i){
+    var niveau=lvl(pct(qsets[i]||[]));
+    html+='<div style="display:flex;align-items:stretch;border-radius:8px;overflow:hidden;border:1px solid #ddd;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.07);">';
+    html+='<div style="background:linear-gradient(135deg,#1a3a6b,#0f2347);color:#fff;padding:10px;width:80px;min-width:80px;display:flex;align-items:center;justify-content:center;font-family:Barlow Condensed,sans-serif;font-size:.88rem;font-weight:800;text-align:center;">'+cp+'</div>';
+    html+='<div style="flex:1;padding:10px 14px;font-size:.8rem;">'+qdesc[cp]+'</div>';
+    html+='<div style="display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:#fafafa;border-left:1px solid #eee;width:185px;min-width:185px;">';
+    for(var n=6;n>=1;n--){var act=n===niveau;html+='<div style="height:19px;border-radius:4px;background:'+PN_BG[n]+';display:flex;align-items:center;padding:0 6px;font-size:.64rem;font-weight:'+(act?900:400)+';color:'+PN_TC[n]+';'+(act?'box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.4);position:relative;z-index:1;':'opacity:.18;')+'">'+PN_LBL[n]+(act?' ◄':'')+'</div>';}
+    html+='</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('csumm').innerHTML=html;
+  document.getElementById('fsec').style.display='block';
+  document.getElementById('fsec').scrollIntoView({behavior:'smooth'});
+}
+
+var NC={'2PMIA1':'https://nuage01.apps.education.fr/index.php/s/SFkasij3W8ZdY6X','2PMIA2':'https://nuage01.apps.education.fr/index.php/s/KWTiQL5cLkQnRkw','2PMIA3':'https://nuage01.apps.education.fr/index.php/s/Exk55DptbrJHmL8','2PMIA4':'https://nuage01.apps.education.fr/index.php/s/NyFcyoajmiDHWBN','2PMIA5':'https://nuage01.apps.education.fr/index.php/s/wbF4sqQkLCCr5Nj','1PLP':'https://nuage01.apps.education.fr/index.php/s/Q2LF28DBwcDbaZ3','TPLP':'https://nuage01.apps.education.fr/index.php/s/rq7TaGNDJc7MxZn','1CIP G1':'https://nuage01.apps.education.fr/index.php/s/ZDYKjyNzsF4LNNC','1CIP G2':'https://nuage01.apps.education.fr/index.php/s/KQp5LCtEKJsGXRT','2CIP G1':'https://nuage01.apps.education.fr/index.php/s/kybKoENkrz9qKEo','2CIP G2':'https://nuage01.apps.education.fr/index.php/s/5XdDxzyAJDFSgF4'};
+function envNC(){var cl=document.getElementById('cenv').value;if(!cl){alert('Sélectionnez votre classe.');return;}var u=NC[cl];if(u){window.open(u,'_blank');document.getElementById('ss').textContent='✅ Dossier NextCloud ouvert pour la classe '+cl+'.';document.getElementById('ss').className='ok';}}
+
+function safe(s){return String(s||'').replace(/[^\x20-\x7E]/g,'?').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function wL(s,m){var w=String(s||'').split(' '),l=[],c='';w.forEach(function(wd){if(((c?c+' ':'')+wd).length<=m){c=(c?c+' ':'')+wd;}else{if(c)l.push(c);c=wd;}});if(c)l.push(c);return l.length?l:[''];}
+
+function genPDF(){
+  var nom=document.getElementById('nom').value.trim()||'?';
+  var prn=document.getElementById('prn').value.trim()||'';
+  var cls=document.getElementById('cls').value||'?';
+  var pts=Object.values(scores).reduce(function(a,b){return a+b;},0);
+  var dt=new Date().toLocaleDateString('fr-FR');
+  var W=595,H=842,ML=38,MR=38,MT=40,CW=W-ML-MR;
+  var pages=[],curP=null,y=0;
+  function nP(){curP={pts:[]};pages.push(curP);y=H-MT;}
+  function chk(n){if(!curP||y<45+n)nP();}
+  function t(s,x,yy,sz,b,r,g,bv){r=r||0;g=g||0;bv=bv||0;curP.pts.push('BT '+(b?'/F2':'/F1')+' '+sz+' Tf '+r+' '+g+' '+bv+' rg '+x+' '+yy+' Td ('+safe(s)+') Tj ET');}
+  function rect(x,yy,w,h,r,g,bv){curP.pts.push(r+' '+g+' '+bv+' rg '+x+' '+yy+' '+w+' '+h+' re f 0 0 0 rg');}
+  function hl(yy){curP.pts.push('0.7 0.7 0.7 RG 0.5 w '+ML+' '+yy+' m '+(W-MR)+' '+yy+' l S 0 0 0 RG');}
+  function aT(s,sz,b,r,g,bv,ind){sz=sz||10;ind=ind||0;var mc=Math.floor((CW-ind)/(sz*0.52));wL(s,mc).forEach(function(l){chk(sz+4);t(l,ML+ind,y,sz,b||false,r||0,g||0,bv||0);y-=(sz+4);});}
+  function aH2(s,r,g,b){chk(18);rect(ML,y-2,CW,16,r,g,b);t(s,ML+5,y+1,10,true,1,1,1);y-=20;}
+  function aRow(cs,ws,hd,ev){var rh=13;chk(rh);var ry=y-2;if(hd)rect(ML,ry,CW,rh,0.1,0.23,0.42);else if(ev)rect(ML,ry,CW,rh,0.96,0.95,0.94);var x=ML;cs.forEach(function(c,i){t(String(c||'').substring(0,55),x+2,y,8,hd,hd?1:0,hd?1:0,hd?1:0);x+=ws[i];});y-=rh;}
+
+  // Calcul des compétences
+  var isCIP=['1CIP G1','1CIP G2','2CIP G1','2CIP G2'].indexOf(cls)>=0;
+  var isPMIA=['2PMIA1','2PMIA2','2PMIA3','2PMIA4','2PMIA5'].indexOf(cls)>=0;
+  var cps=isCIP?['CP02','CP05']:isPMIA?['CP1.1','CP3.3']:['CP02','CP05'];
+  var qdesc=isCIP?{'CP02':"S'informer et analyser le systeme (Q1-Q20)",'CP05':'Recueillir et exploiter des donnees techniques (Q21-Q40)'}:isPMIA?{'CP1.1':"Decoder l'organisation de l'installation (Q1-Q20)",'CP3.3':"Assurer le suivi de la production (Q21-Q40)"}:{'CP02':"S'informer et analyser (Q1-Q20)",'CP05':'Suivi de production et donnees techniques (Q21-Q40)'};
+  var qsets=[[],[]];for(var i=1;i<=20;i++)qsets[0].push(i);for(var i=21;i<=40;i++)qsets[1].push(i);
+  function pct(qs){var o=0;qs.forEach(function(n){if(scores['q'+n]===1)o++;});return qs.length?o/qs.length:0;}
+  function lvl(r){if(r>=.90)return 6;if(r>=.75)return 5;if(r>=.60)return 4;if(r>=.40)return 3;if(r>=.20)return 2;return 1;}
+  var PN_LBL=['','Maitrise insuffisante','Debut de maitrise','Maitrise fragile','Presque maitrise','Maitrise satisfaisante','Tres bonne maitrise'];
+  // Couleurs Pronote en RGB normalisé (0-1) pour PDF
+  var PN_BG=[
+    [0,0,0],
+    [0.933,0,0],       // #EE0000 rouge
+    [1.0,0.753,0],     // #FFC000 orange
+    [1.0,1.0,0],       // #FFFF00 jaune
+    [0.573,0.816,0.314],// #92D050 vert clair
+    [0.306,0.655,0.18],// #4EA72E vert
+    [0.153,0.325,0.09] // #275317 vert foncé
+  ];
+  // Couleurs texte associées (lisibilité sur fond)
+  var PN_TC=[
+    [0,0,0],
+    [1,1,1],           // blanc sur rouge
+    [0.2,0.2,0.2],     // gris foncé sur orange
+    [0.2,0.2,0.2],     // gris foncé sur jaune
+    [0.1,0.25,0],      // vert foncé sur vert clair
+    [1,1,1],           // blanc sur vert
+    [1,1,1]            // blanc sur vert foncé
+  ];
+
+  // ── PAGE 1 : EN-TÊTE + IDENTITÉ + COMPÉTENCES PRONOTE ──
+  nP();
+  rect(ML,y-4,CW,28,0.1,0.23,0.42);
+  t('TP Grafcet - Polyprod - Lycee Vaucanson Grenoble',ML+5,y+10,10,true,1,1,1);
+  t(nom.toUpperCase()+' '+prn+' | Classe: '+cls+' | Date: '+dt,ML+5,y-1,9,false,0.95,0.95,0.95);
+  y-=36;
+  rect(ML,y-4,CW,24,0.93,0.97,0.93);
+  t('Score : '+pts+' / '+TOTAL+' | Questions validees : '+Object.keys(scores).length+' / '+TOTAL,ML+5,y+6,12,true,0.1,0.4,0.15);
+  y-=34;y-=6;
+
+  aH2('EVALUATION DES COMPETENCES (NIVEAU PRONOTE)',0.1,0.23,0.42);
+
+  // Pour chaque compétence, afficher un bloc avec : code | description | échelle 6 niveaux colorée
+  cps.slice(0,2).forEach(function(cp,i){
+    var niveau=lvl(pct(qsets[i]||[]));
+    var blockH=92;  // hauteur du bloc compétence
+    chk(blockH+6);
+    var topY=y;
+    // Cadre extérieur gris clair
+    curP.pts.push('0.85 0.85 0.85 RG 0.7 w '+ML+' '+(topY-blockH)+' '+CW+' '+blockH+' re S');
+    // Bandeau code compétence à gauche (couleur machine)
+    rect(ML,topY-blockH,75,blockH,0.1,0.23,0.42);
+    t(cp,ML+8,topY-blockH/2-3,14,true,1,1,1);
+    // Description compétence
+    t(qdesc[cp],ML+82,topY-12,9,true,0.15,0.15,0.15);
+    t('Niveau atteint : '+niveau+' / 6  -  '+PN_LBL[niveau],ML+82,topY-26,9,true,0.1,0.23,0.42);
+    // Échelle 6 niveaux colorée (empilée, du haut=6 vers bas=1)
+    var scaleX=ML+82, scaleY=topY-40, barW=CW-90, barH=8;
+    for(var n=6;n>=1;n--){
+      var bg=PN_BG[n], tc=PN_TC[n];
+      var by=scaleY-(6-n)*(barH+1);
+      // Fond coloré
+      rect(scaleX,by-barH,barW,barH,bg[0],bg[1],bg[2]);
+      // Texte
+      t(n+'. '+PN_LBL[n],scaleX+5,by-barH+2,7,n===niveau,tc[0],tc[1],tc[2]);
+      // Marqueur ◄ pour niveau atteint
+      if(n===niveau){
+        // Triangle pointant vers la barre
+        curP.pts.push('0 0 0 rg '+(scaleX+barW+3)+' '+(by-barH/2)+' m '+(scaleX+barW+10)+' '+(by-barH/2+4)+' l '+(scaleX+barW+10)+' '+(by-barH/2-4)+' l f');
+      }
+    }
+    y-=blockH+10;
+  });
+  y-=4;
+
+  // ── DETAIL DES 40 QUESTIONS ──
+  aH2('DETAIL DES 40 QUESTIONS',0.1,0.23,0.42);
+  var ws=[18,210,55,CW-283];
+  aRow(['N','Theme','Resultat','Competence'],ws,true);
+  var ev=false;
+  for(var q=1;q<=TOTAL;q++){
+    var ok=scores['q'+q],res=ok===undefined?'N-R':(ok===1?'[OK] Juste':'[X] Faux');
+    var cpForQ=(q<=20)?cps[0]:cps[1];
+    aRow([q,qThemes[q]||'',res,cpForQ],ws,false,ev);ev=!ev;
+  }
+  y-=8;hl(y);y-=8;
+
+  // ── SYNTHESE Q20 + Q40 (textareas) ──
+  aH2('SYNTHESES REDIGEES (Q20 ET Q40)',0.1,0.23,0.42);
+  aT('--- Q20 : Synthese Grafcet (initiale) ---',9,true,0.1,0.23,0.42);
+  var q20Txt=document.getElementById('a20'); var q20V=q20Txt?q20Txt.value.trim():'(non redige)';
+  wL(q20V||'(non redige)',95).forEach(function(l){chk(12);t(l,ML,y,9,false,0.2,0.2,0.2);y-=12;});
+  y-=6;
+  aT('--- Q40 : Synthese approfondie ---',9,true,0.1,0.23,0.42);
+  var q40Txt=document.getElementById('a40'); var q40V=q40Txt?q40Txt.value.trim():'(non redige)';
+  wL(q40V||'(non redige)',95).forEach(function(l){chk(12);t(l,ML,y,9,false,0.2,0.2,0.2);y-=12;});
+  y-=8;hl(y);y-=8;
+
+  // ── INDICATEURS DE TRAVAIL ──
+  aH2('INDICATEURS DE TRAVAIL & COMPORTEMENT',0.17,0.37,0.59);
+  var elapsed=7200-secs,hh=Math.floor(elapsed/3600),mm=Math.floor((elapsed%3600)/60),ss=elapsed%60;
+  // Temps réel écoulé depuis le démarrage (plus fiable que le timer pour les stats)
+  var realElapsed=Math.round((Date.now()-tStart)/1000);
+  var refTime=Math.max(elapsed,realElapsed,1); // pour éviter division par 0
+  aT('Temps total ecoule sur le TP : '+hh+'h'+String(mm).padStart(2,'0')+'min'+String(ss).padStart(2,'0')+'s',9,true,0.15,0.15,0.15);
+  // Activité clavier
+  var freq=(keyN/(refTime/60)).toFixed(1);
+  aT('Activite clavier : '+keyN+' touches frappees (env. '+freq+' frappes/min)',9,false,0.3,0.3,0.3);
+  // Activité souris
+  var mfreq=(mouseN/(refTime/60)).toFixed(0);
+  aT('Activite souris : '+mouseN+' mouvements detectes (env. '+mfreq+' mouvements/min)',9,false,0.3,0.3,0.3);
+  // Copier-coller
+  if(pasteN===0)aT('Copier-coller : aucun detecte',9,false,0.18,0.48,0.27);
+  else aT('Copier-coller : '+pasteN+' occurrence(s) detectee(s) - a verifier',9,true,0.7,0.1,0.1);
+  // Inactivité
+  if(inactN===0)aT('Periodes d\'inactivite (>60s) : aucune detectee',9,false,0.18,0.48,0.27);
+  else{
+    aT('Periodes d\'inactivite (>60s) : '+inactN+' episode(s) detecte(s)',9,true,0.7,0.4,0.1);
+    var totInact=inactList.reduce(function(s,e){return s+e.dur;},0);
+    var mn=Math.floor(totInact/60),sec=totInact%60;
+    aT('  Duree cumulee d\'inactivite : '+mn+'min'+String(sec).padStart(2,'0')+'s',9,false,0.4,0.3,0.1);
+    var sample=inactList.slice(0,5).map(function(e){return e.at+' ('+e.dur+'s)';}).join(' | ');
+    if(sample)aT('  Episodes : '+sample+(inactList.length>5?' ...':''),8,false,0.4,0.4,0.4);
+  }
+  y-=8;hl(y);y-=8;
+
+  // ── TEMPS PAR QUESTION ──
+  aH2('TEMPS DE REPONSE PAR QUESTION',0.17,0.37,0.59);
+  var qWs=[18,140,55,70,CW-283];
+  aRow(['N','Theme','Resultat','Duree','Competence'],qWs,true);
+  var ev2=false, totalQTime=0, answeredCount=0;
+  for(var q=1;q<=TOTAL;q++){
+    var ok=scores['q'+q],res=ok===undefined?'N-R':(ok===1?'[OK] Juste':'[X] Faux');
+    var cpForQ=(q<=20)?cps[0]:cps[1];
+    var dur=qDur[q];
+    var durStr='-';
+    if(dur!==undefined){
+      var dSec=Math.round(dur/1000);
+      var dMn=Math.floor(dSec/60), dRs=dSec%60;
+      durStr=dMn>0?(dMn+'min'+String(dRs).padStart(2,'0')+'s'):(dSec+'s');
+      totalQTime+=dSec; answeredCount++;
+    }
+    aRow([q,qThemes[q]||'',res,durStr,cpForQ],qWs,false,ev2);ev2=!ev2;
+  }
+  y-=4;
+  if(answeredCount>0){
+    var avgS=Math.round(totalQTime/answeredCount);
+    var avgMn=Math.floor(avgS/60), avgRs=avgS%60;
+    aT('Temps moyen par question repondue : '+(avgMn>0?(avgMn+'min'+String(avgRs).padStart(2,'0')+'s'):(avgS+'s'))+'  -  Temps cumule de reflexion : '+Math.floor(totalQTime/60)+'min'+String(totalQTime%60).padStart(2,'0')+'s',9,true,0.15,0.3,0.5);
+  }
+  y-=8;hl(y);y-=8;
+
+  aH2('OBSERVATIONS DU PROFESSEUR',0.1,0.23,0.42);
+  y-=4;for(var i=0;i<4;i++){hl(y);y-=15;}
+  y-=8;
+  aH2('SIGNATURES',0.1,0.23,0.42);
+  y-=5;
+  t('Signature eleve :',ML,y,9,true);
+  t('Signature professeur :',ML+CW/2,y,9,true);
+  y-=30;hl(y-2);
+  y-=4;t('Date : .........................',ML,y,9,false);
+  t('Date : .........................',ML+CW/2,y,9,false);
+
+  pages.forEach(function(pg,pi){pg.pts.push('BT /F1 7 Tf 0.5 0.5 0.5 rg '+ML+' 20 Td (TP Grafcet - Polyprod | Lycee Vaucanson | '+dt+' | Page '+(pi+1)+'/'+pages.length+') Tj ET');pg.pts.push('0.7 0.7 0.7 RG 0.5 w '+ML+' 30 m '+(W-MR)+' 30 l S');});
+  var objs=[],nextId=3,pids=[];
+  objs.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
+  objs.push('2 0 obj\n<< /Type /Pages /Kids [] /Count 0 >>\nendobj');
+  pages.forEach(function(pg){var content=pg.pts.join('\n');var cid=nextId++;var pid=nextId++;pids.push(pid);objs.push(cid+' 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\nendobj');objs.push(pid+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842]\n/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >>\n/Contents '+cid+' 0 R >>\nendobj');});
+  objs[1]='2 0 obj\n<< /Type /Pages /Kids ['+pids.join(' 0 R ')+' 0 R] /Count '+pages.length+' >>\nendobj';
+  var body='%PDF-1.4\n';var offs=[];
+  objs.forEach(function(o){offs.push(body.length);body+=o+'\n';});
+  var xr='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  offs.forEach(function(o){xr+=(Array(11).join('0')+o).slice(-10)+' 00000 n \n';});
+  var full=body+xr+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+body.length+'\n%%EOF';
+  var fn='TP_Grafcet_Polyprod_'+cls+'_'+nom.replace(/\s+/g,'_')+'_'+pts+'sur40.pdf';
+  var blob=new Blob([full],{type:'application/pdf'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);},3000);
+}
+</script>
+</body>
+</html>
